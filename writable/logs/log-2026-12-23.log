@@ -1,0 +1,526 @@
+ERROR - 2026-12-23 10:31:19 --> ErrorException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts. in /var/www/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+#1 /var/www/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query()
+#2 /var/www/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+#3 /var/www/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+#4 /var/www/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#5 /var/www/n2wms-new/system/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+#6 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+#7 /var/www/n2wms-new/system/Session/Session.php(912): session_start()
+#8 /var/www/n2wms-new/system/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+#9 /var/www/n2wms-new/system/Config/Services.php(710): CodeIgniter\Session\Session->start()
+#10 /var/www/n2wms-new/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+#11 /var/www/n2wms-new/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+#12 /var/www/n2wms-new/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+#13 /var/www/n2wms-new/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#14 /var/www/n2wms-new/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+#15 /var/www/n2wms-new/system/Common.php(1000): CodeIgniter\Config\BaseService::get()
+#16 /var/www/n2wms-new/system/Common.php(973): service()
+#17 /var/www/n2wms-new/app/Controllers/Dashboard.php(18): session()
+#18 /var/www/n2wms-new/system/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+#19 /var/www/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#20 /var/www/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#21 /var/www/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#22 /var/www/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+#23 /var/www/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#24 {main}
+CRITICAL - 2026-12-23 10:31:19 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[Method: GET, Route: /]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 3 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 4 SYSTEMPATH/Session/Session.php(912): session_start()
+ 5 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+ 6 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+ 7 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+ 8 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+ 9 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+10 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+11 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+12 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+13 SYSTEMPATH/Common.php(973): service()
+14 APPPATH/Controllers/Dashboard.php(18): session()
+15 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+16 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+17 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+18 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+20 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-23 10:31:19 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 5 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 6 SYSTEMPATH/Session/Session.php(912): session_start()
+ 7 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+ 8 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+ 9 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+10 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+11 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+12 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+13 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+14 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+15 SYSTEMPATH/Common.php(973): service()
+16 APPPATH/Controllers/Dashboard.php(18): session()
+17 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+18 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+19 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+20 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+21 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+22 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-23 10:31:19 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query()
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 6 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 7 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 8 SYSTEMPATH/Session/Session.php(912): session_start()
+ 9 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+10 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+11 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+12 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+13 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+14 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+15 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+16 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+17 SYSTEMPATH/Common.php(973): service()
+18 APPPATH/Controllers/Dashboard.php(18): session()
+19 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+20 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+21 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+22 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+23 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+24 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ERROR - 2026-12-23 10:32:38 --> ErrorException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts. in /var/www/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+#1 /var/www/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query()
+#2 /var/www/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+#3 /var/www/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+#4 /var/www/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#5 /var/www/n2wms-new/system/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+#6 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+#7 /var/www/n2wms-new/system/Session/Session.php(912): session_start()
+#8 /var/www/n2wms-new/system/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+#9 /var/www/n2wms-new/system/Config/Services.php(710): CodeIgniter\Session\Session->start()
+#10 /var/www/n2wms-new/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+#11 /var/www/n2wms-new/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+#12 /var/www/n2wms-new/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+#13 /var/www/n2wms-new/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#14 /var/www/n2wms-new/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+#15 /var/www/n2wms-new/system/Common.php(1000): CodeIgniter\Config\BaseService::get()
+#16 /var/www/n2wms-new/system/Common.php(973): service()
+#17 /var/www/n2wms-new/app/Controllers/Dashboard.php(18): session()
+#18 /var/www/n2wms-new/system/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+#19 /var/www/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#20 /var/www/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#21 /var/www/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#22 /var/www/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+#23 /var/www/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#24 {main}
+CRITICAL - 2026-12-23 10:32:38 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[Method: GET, Route: /]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 3 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 4 SYSTEMPATH/Session/Session.php(912): session_start()
+ 5 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+ 6 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+ 7 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+ 8 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+ 9 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+10 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+11 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+12 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+13 SYSTEMPATH/Common.php(973): service()
+14 APPPATH/Controllers/Dashboard.php(18): session()
+15 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+16 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+17 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+18 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+20 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-23 10:32:38 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 5 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 6 SYSTEMPATH/Session/Session.php(912): session_start()
+ 7 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+ 8 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+ 9 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+10 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+11 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+12 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+13 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+14 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+15 SYSTEMPATH/Common.php(973): service()
+16 APPPATH/Controllers/Dashboard.php(18): session()
+17 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+18 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+19 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+20 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+21 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+22 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-23 10:32:38 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query()
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 6 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 7 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 8 SYSTEMPATH/Session/Session.php(912): session_start()
+ 9 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+10 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+11 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+12 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+13 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+14 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+15 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+16 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+17 SYSTEMPATH/Common.php(973): service()
+18 APPPATH/Controllers/Dashboard.php(18): session()
+19 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+20 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+21 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+22 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+23 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+24 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+ERROR - 2026-12-23 10:47:43 --> ErrorException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts. in /var/www/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+#1 /var/www/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query()
+#2 /var/www/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+#3 /var/www/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+#4 /var/www/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+#5 /var/www/n2wms-new/system/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+#6 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+#7 /var/www/n2wms-new/system/Session/Session.php(912): session_start()
+#8 /var/www/n2wms-new/system/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+#9 /var/www/n2wms-new/system/Config/Services.php(710): CodeIgniter\Session\Session->start()
+#10 /var/www/n2wms-new/system/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+#11 /var/www/n2wms-new/system/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+#12 /var/www/n2wms-new/system/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+#13 /var/www/n2wms-new/system/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+#14 /var/www/n2wms-new/system/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+#15 /var/www/n2wms-new/system/Common.php(1000): CodeIgniter\Config\BaseService::get()
+#16 /var/www/n2wms-new/system/Common.php(973): service()
+#17 /var/www/n2wms-new/app/Controllers/Dashboard.php(18): session()
+#18 /var/www/n2wms-new/system/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+#19 /var/www/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+#20 /var/www/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+#21 /var/www/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#22 /var/www/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+#23 /var/www/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb()
+#24 {main}
+CRITICAL - 2026-12-23 10:47:43 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[Method: GET, Route: /]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 3 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 4 SYSTEMPATH/Session/Session.php(912): session_start()
+ 5 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+ 6 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+ 7 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+ 8 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+ 9 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+10 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+11 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+12 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+13 SYSTEMPATH/Common.php(973): service()
+14 APPPATH/Controllers/Dashboard.php(18): session()
+15 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+16 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+17 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+18 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+19 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+20 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-23 10:47:43 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 5 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 6 SYSTEMPATH/Session/Session.php(912): session_start()
+ 7 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+ 8 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+ 9 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+10 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+11 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+12 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+13 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+14 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+15 SYSTEMPATH/Common.php(973): service()
+16 APPPATH/Controllers/Dashboard.php(18): session()
+17 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+18 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+19 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+20 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+21 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+22 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+CRITICAL - 2026-12-23 10:47:43 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  function encode(text, unknown) does not exist
+LINE 1: SELECT encode(data, 'base64') AS data
+               ^
+HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query()
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query()
+ 6 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(135): CodeIgniter\Database\BaseBuilder->get()
+ 7 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->read()
+ 8 SYSTEMPATH/Session/Session.php(912): session_start()
+ 9 SYSTEMPATH/Session/Session.php(243): CodeIgniter\Session\Session->startSession()
+10 SYSTEMPATH/Config/Services.php(710): CodeIgniter\Session\Session->start()
+11 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::session()
+12 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+13 SYSTEMPATH/Config/Services.php(668): CodeIgniter\Config\BaseService::getSharedInstance()
+14 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::session()
+15 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+16 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+17 SYSTEMPATH/Common.php(973): service()
+18 APPPATH/Controllers/Dashboard.php(18): session()
+19 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\Dashboard->index()
+20 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController()
+21 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest()
+22 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+23 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter()
+24 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2026-12-23 10:55:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+ERROR - 2026-12-23 10:55:43 --> ErrorException: pg_query(): Query failed: ERROR:  column &quot;timestamp&quot; is of type bigint but expression is of type timestamp with time zone
+LINE 1: ...(&quot;timestamp&quot;, &quot;id&quot;, &quot;ip_address&quot;, &quot;data&quot;) VALUES (now(), 'ci...
+                                                             ^
+HINT:  You will need to rewrite or cast the expression. in /var/www/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+#1 /var/www/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query()
+#2 /var/www/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+#3 /var/www/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+#4 /var/www/n2wms-new/system/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query()
+#5 /var/www/n2wms-new/system/Session/Handlers/DatabaseHandler.php(201): CodeIgniter\Database\BaseBuilder->insert()
+#6 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->write()
+#7 [internal function]: session_write_close()
+#8 {main}
+CRITICAL - 2026-12-23 10:55:43 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;timestamp&quot; is of type bigint but expression is of type timestamp with time zone
+LINE 1: ...(&quot;timestamp&quot;, &quot;id&quot;, &quot;ip_address&quot;, &quot;data&quot;) VALUES (now(), 'ci...
+                                                             ^
+HINT:  You will need to rewrite or cast the expression.
+[Method: GET, Route: /]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query()
+ 2 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(201): CodeIgniter\Database\BaseBuilder->insert()
+ 3 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->write()
+ 4 [internal function]: session_write_close()
+CRITICAL - 2026-12-23 10:55:43 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;timestamp&quot; is of type bigint but expression is of type timestamp with time zone
+LINE 1: ...(&quot;timestamp&quot;, &quot;id&quot;, &quot;ip_address&quot;, &quot;data&quot;) VALUES (now(), 'ci...
+                                                             ^
+HINT:  You will need to rewrite or cast the expression.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 3 SYSTEMPATH/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query()
+ 4 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(201): CodeIgniter\Database\BaseBuilder->insert()
+ 5 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->write()
+ 6 [internal function]: session_write_close()
+CRITICAL - 2026-12-23 10:55:43 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column &quot;timestamp&quot; is of type bigint but expression is of type timestamp with time zone
+LINE 1: ...(&quot;timestamp&quot;, &quot;id&quot;, &quot;ip_address&quot;, &quot;data&quot;) VALUES (now(), 'ci...
+                                                             ^
+HINT:  You will need to rewrite or cast the expression.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler()
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query()
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute()
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery()
+ 5 SYSTEMPATH/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query()
+ 6 SYSTEMPATH/Session/Handlers/DatabaseHandler.php(201): CodeIgniter\Database\BaseBuilder->insert()
+ 7 [internal function]: CodeIgniter\Session\Handlers\DatabaseHandler->write()
+ 8 [internal function]: session_write_close()
+DEBUG - 2026-12-23 10:58:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:00:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:00:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:00:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-23 11:00:34 --> Array
+(
+    [id_user] => 67
+    [nama_user] => System
+    [username] => system
+    [password] => $2a$08$qe3dNZgBGY12YPS0SANR9eW6ErDj7dxo79FFI7dWqVv5iDvtVIUQO
+    [role] => Administrator
+    [last_login] => 2025-07-28 20:19:43
+    [gid] => 1
+)
+
+DEBUG - 2026-12-23 11:00:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:00:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:00:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:05:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:05:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:16:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-23 11:16:13 -->  > get item from pallet undefined
+DEBUG - 2026-12-23 11:16:15 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE '%%' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%undefined%' ORDER BY item_desc
+DEBUG - 2026-12-23 11:16:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:16:18 --> Array
+(
+    [__ci_last_regenerate] => 1797999373
+    [_ci_previous_url] => http://172.27.51.125:8083/index.php/staging
+    [username] => system
+    [isLoggedIn] => 1
+)
+
+INFO - 2026-12-23 11:16:18 -->  > parsing stock data table
+INFO - 2026-12-23 11:16:20 -->  > parsing stock data table
+DEBUG - 2026-12-23 11:16:21 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+CRITICAL - 2026-12-23 04:17:57 --> CodeIgniter\Cache\Exceptions\CacheException: Cache unable to write to "/var/www/n2wms-new/writable/cache/".
+[Method: GET, Route: stock-detail]
+in SYSTEMPATH/Cache/Handlers/FileHandler.php on line 61.
+ 1 SYSTEMPATH/Cache/Handlers/FileHandler.php(61): CodeIgniter\Cache\Exceptions\CacheException::forUnableToWrite()
+ 2 SYSTEMPATH/Cache/CacheFactory.php(67): CodeIgniter\Cache\Handlers\FileHandler->__construct()
+ 3 SYSTEMPATH/Config/Services.php(129): CodeIgniter\Cache\CacheFactory::getHandler()
+ 4 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::cache()
+ 5 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+ 6 SYSTEMPATH/Config/Services.php(124): CodeIgniter\Config\BaseService::getSharedInstance()
+ 7 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::cache()
+ 8 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+ 9 SYSTEMPATH/Config/Services.php(454): CodeIgniter\Config\BaseService::get()
+10 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::responsecache()
+11 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+12 SYSTEMPATH/Config/Services.php(450): CodeIgniter\Config\BaseService::getSharedInstance()
+13 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::responsecache()
+14 SYSTEMPATH/CodeIgniter.php(178): CodeIgniter\Config\BaseService::__callStatic()
+15 SYSTEMPATH/Config/Services.php(164): CodeIgniter\CodeIgniter->__construct()
+16 SYSTEMPATH/Config/BaseService.php(312): CodeIgniter\Config\Services::codeigniter()
+17 SYSTEMPATH/Config/BaseService.php(251): CodeIgniter\Config\BaseService::__callStatic()
+18 SYSTEMPATH/Config/Services.php(159): CodeIgniter\Config\BaseService::getSharedInstance()
+19 SYSTEMPATH/Config/BaseService.php(321): CodeIgniter\Config\Services::codeigniter()
+20 SYSTEMPATH/Config/BaseService.php(202): CodeIgniter\Config\BaseService::__callStatic()
+21 SYSTEMPATH/Common.php(1000): CodeIgniter\Config\BaseService::get()
+22 SYSTEMPATH/Boot.php(320): service()
+23 SYSTEMPATH/Boot.php(66): CodeIgniter\Boot::initializeCodeIgniter()
+24 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb()
+DEBUG - 2026-12-23 11:18:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:18:50 --> Array
+(
+    [__ci_last_regenerate] => 1797999373
+    [_ci_previous_url] => http://172.27.51.125:8083/index.php/stock-detail
+    [username] => system
+    [isLoggedIn] => 1
+)
+
+INFO - 2026-12-23 11:18:50 -->  > parsing stock data table
+INFO - 2026-12-23 11:18:54 -->  > parsing stock data table
+DEBUG - 2026-12-23 11:18:54 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2026-12-23 11:19:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:19:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:19:10 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%708%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-23 11:19:11 -->  > checking pallet code A00000708
+INFO - 2026-12-23 11:19:11 -->  - pallet code A00000708 valid
+INFO - 2026-12-23 11:19:11 -->  > get rack list from pallet A00000708
+INFO - 2026-12-23 11:19:11 -->  > checking pallet code A00000708
+INFO - 2026-12-23 11:19:11 -->  - pallet code A00000708 valid
+INFO - 2026-12-23 11:19:11 -->  > get rack list from pallet A00000708
+DEBUG - 2026-12-23 11:19:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:19:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-23 11:19:11 -->  > checking pallet code A00000708
+INFO - 2026-12-23 11:19:11 -->  - pallet code A00000708 valid
+INFO - 2026-12-23 11:19:11 -->  > get rack list from pallet A00000708
+INFO - 2026-12-23 11:19:11 -->  > get item from pallet A00000708
+DEBUG - 2026-12-23 11:19:11 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000708%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-23 11:19:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-23 11:19:17 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%6%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2026-12-23 11:19:18 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%695%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-23 11:19:19 -->  > checking pallet code A00000695
+INFO - 2026-12-23 11:19:19 -->  - pallet code A00000695 valid
+INFO - 2026-12-23 11:19:19 -->  > checking rack code 
+INFO - 2026-12-23 11:19:19 -->  - rack code  not found
+INFO - 2026-12-23 11:19:22 -->  > checking rack code 
+INFO - 2026-12-23 11:19:22 -->  - rack code  not found
+INFO - 2026-12-23 11:19:24 -->  > checking rack code 
+INFO - 2026-12-23 11:19:24 -->  - rack code  not found
+INFO - 2026-12-23 11:19:33 -->  > checking rack code 1A-10-3
+INFO - 2026-12-23 11:19:33 -->  - rack code 1A-10-3 valid
+INFO - 2026-12-23 11:19:38 -->  > saving splitting data
+DEBUG - 2026-12-23 11:19:38 --> ID1A
+DEBUG - 2026-12-23 11:19:38 --> [{"id":"2","plant":"ID1A","item_code":"M1AR05100000","item_desc":"3123 PERMANENT PINK FBB","lot_no":"P19030181","rack":"3B-19-3","pallet":"A00000708","qty_on_hand":"125.926","qty_allocated":"0.00000","qty_available":1.234}]
+DEBUG - 2026-12-23 11:19:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-23 11:19:38 -->  --------------------------------------------
+INFO - 2026-12-23 11:19:38 -->  >> MOVING STOCK ITEM M1AR05100000, LOT P19030181, QTY 1.234 FROM PALLET A00000708 RACK 3B-19-3 INTO PALLET A00000695 RACK 1A-10-3
+INFO - 2026-12-23 11:19:38 -->  --------------------------------------------
+INFO - 2026-12-23 11:19:38 -->  > updating stock index
+INFO - 2026-12-23 11:19:38 -->  - stock index updated
+INFO - 2026-12-23 11:19:38 -->  > calculating destination stock data
+DEBUG - 2026-12-23 11:19:38 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000695' AND str_location = '1A-10-3') + 1.234, 
+            last_updated_by = 'system' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000695' AND str_location = '1A-10-3'
+INFO - 2026-12-23 11:19:38 -->  - destination stock data updated
+INFO - 2026-12-23 11:19:38 -->  > calculating source stock data
+DEBUG - 2026-12-23 11:19:38 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000708' AND str_location = '3B-19-3') - 1.234, 
+            last_updated_by = 'system' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000708' AND str_location = '3B-19-3'
+INFO - 2026-12-23 11:19:38 -->  - source stock data updated
+INFO - 2026-12-23 11:19:38 -->  > inserting stock movement history
+INFO - 2026-12-23 11:19:38 -->  - stock movement history saved
+DEBUG - 2026-12-23 11:19:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-23 11:19:43 -->  > parsing stock data table
+DEBUG - 2026-12-23 11:19:43 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2026-12-23 11:23:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-23 11:23:30 -->  >> get delivery sap stock data
+INFO - 2026-12-23 11:23:30 -->  >> get delivery generate DO list
+INFO - 2026-12-23 11:23:30 -->  >> get delivery on process list
+INFO - 2026-12-23 11:23:31 -->  >> get delivery finished picking data
+INFO - 2026-12-23 11:23:32 -->  >> get delivery balance do data

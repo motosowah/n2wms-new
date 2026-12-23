@@ -1,0 +1,124 @@
+DEBUG - 2026-08-07 10:31:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 10:31:55 -->  > parsing palletizing data table
+DEBUG - 2026-08-07 10:37:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-07 10:37:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-07 11:13:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-07 13:44:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 13:44:16 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 13:44:16 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 58
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(58): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', null, null, null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-07 13:44:33 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 13:44:33 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 58
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(58): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', null, null, null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-07 15:18:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 15:18:20 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 15:18:20 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 58
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(58): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', null, null, null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-07 15:19:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 15:19:39 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 15:19:40 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 58
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(58): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', null, null, null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-07 15:21:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 15:21:17 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 15:21:17 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 58
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(58): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', null, null, null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-07 15:51:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 15:51:11 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 15:51:11 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 58
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(58): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', null, null, null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-07 16:10:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 16:10:31 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 16:10:31 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 104
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(104): CodeIgniter\Database\BaseBuilder->like('username', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '', null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-07 16:10:56 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 16:10:56 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 104
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(104): CodeIgniter\Database\BaseBuilder->like('username', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_outbound_report('2025-08-01', '2026-12-31', '', '', '', null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-07 16:11:02 -->  > parsing outbound report data table
+CRITICAL - 2026-08-07 16:11:03 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 104
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(104): CodeIgniter\Database\BaseBuilder->like('username', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(202): App\Models\ReportModel->get_outbound_report('2025-08-01', '2026-12-31', '', '', '', null)
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-07 16:12:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-07 16:12:01 -->  > parsing outbound report data table
+INFO - 2026-08-07 16:12:08 -->  > parsing outbound report data table
+INFO - 2026-08-07 16:12:32 -->  > parsing outbound report data table
+INFO - 2026-08-07 16:12:54 -->  > parsing outbound report data table

@@ -1,0 +1,1163 @@
+DEBUG - 2026-08-03 10:06:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:06:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:40:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:40:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:40:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:40:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:40:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:40:40 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:40:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:40:47 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:41:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:41:00 -->  > parsing palletizing data table
+INFO - 2026-08-03 10:41:06 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:46:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:46:33 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:46:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:46:42 -->  >> get delivery sap stock data
+INFO - 2026-08-03 10:46:42 -->  >> get delivery generate DO list
+INFO - 2026-08-03 10:46:43 -->  >> get delivery on process list
+INFO - 2026-08-03 10:46:43 -->  >> get delivery balance do data
+INFO - 2026-08-03 10:46:43 -->  >> get delivery finished picking data
+INFO - 2026-08-03 10:46:46 -->  >> get delivery on process list
+INFO - 2026-08-03 10:46:47 -->  >> get delivery generate DO list
+DEBUG - 2026-08-03 10:47:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:47:15 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:48:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:48:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 10:49:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:49:55 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:50:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:50:09 -->  >> get delivery sap stock data
+INFO - 2026-08-03 10:50:09 -->  >> get delivery finished picking data
+INFO - 2026-08-03 10:50:09 -->  >> get delivery generate DO list
+INFO - 2026-08-03 10:50:09 -->  >> get delivery on process list
+INFO - 2026-08-03 10:50:10 -->  >> get delivery balance do data
+DEBUG - 2026-08-03 10:51:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-08-03 10:51:39 --> ErrorException: Undefined variable $default_date_from
+[Method: GET, Route: report/palletizing]
+in APPPATH/Views/report/palletizing_report_view.php on line 37.
+ 1 APPPATH/Views/report/palletizing_report_view.php(37): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $default_date_from', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Views/report/palletizing_report_view.php', 37)
+ 2 SYSTEMPATH/View/View.php(224): include('/data/data/com.termux/files/home/htdocs/n2wms-new/app/Views/report/palletizing_report_view.php')
+ 3 SYSTEMPATH/View/View.php(227): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():221}()
+ 4 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('report/palletizing_report_view', [], true)
+ 5 APPPATH/Controllers/ReportController.php(28): view('report/palletizing_report_view', [...])
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->palletizing()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-03 10:53:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:53:24 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:56:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:56:23 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:57:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:57:59 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:58:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:58:27 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 10:58:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 10:58:38 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:00:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:00:44 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:01:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:01:21 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:01:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:01:52 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:01:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:01:55 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:02:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:02:21 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:02:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:02:28 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:02:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:02:45 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:03:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:03:04 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:03:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 11:03:27 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 11:03:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 11:03:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 11:03:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 11:03:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-03 14:31:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 14:31:15 -->  > parsing palletizing data table
+INFO - 2026-08-03 14:42:01 -->  > parsing palletizing data table
+ERROR - 2026-08-03 14:42:01 --> ErrorException: pg_query(): Query failed: ERROR:  column &quot;order_date&quot; does not exist
+LINE 3: WHERE &quot;order_date&quot; &gt;= '2026-01-01'
+              ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 14:42:01 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;order_date&quot; does not exist
+LINE 3: WHERE &quot;order_date&quot; &gt;= '2026-01-01'
+              ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= :order_date:
+AND "order_date" <= :order_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100', [...], false)
+ 2 APPPATH/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 14:42:01 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;order_date&quot; does not exist
+LINE 3: WHERE &quot;order_date&quot; &gt;= '2026-01-01'
+              ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= \'2026-01-01\'
+AND "order_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= \'2026-01-01\'
+AND "order_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= :order_date:
+AND "order_date" <= :order_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100', [...], false)
+ 4 APPPATH/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 14:42:01 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column &quot;order_date&quot; does not exist
+LINE 3: WHERE &quot;order_date&quot; &gt;= '2026-01-01'
+              ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column &quot;order_date&quot; does not exist
+LINE 3: WHERE &quot;order_date&quot; &gt;= \'2026-01-01\'
+              ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= \'2026-01-01\'
+AND "order_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= \'2026-01-01\'
+AND "order_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= \'2026-01-01\'
+AND "order_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "order_date" >= :order_date:
+AND "order_date" <= :order_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100', [...], false)
+ 6 APPPATH/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-03 14:42:48 -->  > parsing palletizing data table
+ERROR - 2026-08-03 14:42:48 --> ErrorException: pg_query(): Query failed: ERROR:  column &quot;id_t&quot; does not exist
+LINE 7: ORDER BY &quot;id_t&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;_palletizing_view.id&quot;. in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 14:42:48 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;id_t&quot; does not exist
+LINE 7: ORDER BY &quot;id_t&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;_palletizing_view.id&quot;.
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100', [...], false)
+ 2 APPPATH/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 14:42:48 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;id_t&quot; does not exist
+LINE 7: ORDER BY &quot;id_t&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;_palletizing_view.id&quot;.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-01-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-01-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100', [...], false)
+ 4 APPPATH/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 14:42:48 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column &quot;id_t&quot; does not exist
+LINE 7: ORDER BY &quot;id_t&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;_palletizing_view.id&quot;.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column &quot;id_t&quot; does not exist
+LINE 7: ORDER BY &quot;id_t&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;_palletizing_view.id&quot;.', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-01-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-01-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-01-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  "item_code" LIKE \'%%M1AR%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id_t" DESC
+ LIMIT 100', [...], false)
+ 6 APPPATH/Models/ReportModel.php(62): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-03 14:43:05 -->  > parsing palletizing data table
+CRITICAL - 2026-08-03 14:43:05 --> ErrorException: Undefined array key "whs_code"
+[Method: GET, Route: report/get_palletizing_report]
+in APPPATH/Controllers/ReportController.php on line 72.
+ 1 APPPATH/Controllers/ReportController.php(72): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "whs_code"', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php', 72)
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-03 14:43:37 -->  > parsing palletizing data table
+INFO - 2026-08-03 14:43:48 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 15:27:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:27:32 -->  > parsing palletizing data table
+CRITICAL - 2026-08-03 15:27:32 --> ArgumentCountError: Too few arguments to function App\Models\ReportModel::get_palletizing_data(), 0 passed in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php on line 51 and exactly 4 expected
+[Method: GET, Route: report/get_palletizing_report]
+in APPPATH/Models/ReportModel.php on line 49.
+ 1 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-03 15:28:02 -->  > parsing palletizing data table
+CRITICAL - 2026-08-03 15:28:02 --> ArgumentCountError: Too few arguments to function App\Models\ReportModel::get_palletizing_data(), 0 passed in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php on line 51 and exactly 4 expected
+[Method: GET, Route: report/get_palletizing_report]
+in APPPATH/Models/ReportModel.php on line 49.
+ 1 APPPATH/Controllers/ReportController.php(51): App\Models\ReportModel->get_palletizing_data()
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-03 15:30:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:30:52 -->  > parsing palletizing data table
+ERROR - 2026-08-03 15:30:52 --> ErrorException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(NULL, NULL, '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 15:30:52 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 2 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:30:52 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 4 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:30:52 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 6 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-03 15:31:05 -->  > parsing palletizing data table
+ERROR - 2026-08-03 15:31:06 --> ErrorException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(NULL, NULL, '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 15:31:06 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 2 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:31:06 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 4 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:31:06 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  syntax error at or near &quot;NULL&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt; IS NULL
+                                  ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" > IS NULL
+AND "created_date" < IS NULL
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 6 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-03 15:31:54 -->  > parsing palletizing data table
+ERROR - 2026-08-03 15:31:54 --> ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(NULL, NULL, '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 15:31:54 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 2 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:31:54 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 4 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:31:54 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= \'\'
+                                ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 6 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-03 15:33:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:33:14 -->  > parsing palletizing data table
+ERROR - 2026-08-03 15:33:14 --> ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(NULL, NULL, '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 15:33:14 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 2 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:33:14 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 4 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:33:14 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= \'\'
+                                ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 6 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-03 15:35:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:35:12 -->  > parsing palletizing data table
+ERROR - 2026-08-03 15:35:12 --> ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(NULL, NULL, '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 15:35:12 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 2 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:35:12 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 4 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 15:35:12 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= \'\'
+                                ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 100', [...], false)
+ 6 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(61): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-03 15:36:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:36:08 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 15:37:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:37:32 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:37:42 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:37:55 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 15:42:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:42:53 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:42:59 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 15:46:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:46:00 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:46:04 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 15:47:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:47:01 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:47:12 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:47:21 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:47:56 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 15:49:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:49:21 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:49:24 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:49:30 -->  > parsing palletizing data table
+INFO - 2026-08-03 15:49:52 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 15:58:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 15:58:46 -->  >> get delivery sap stock data
+INFO - 2026-08-03 15:58:46 -->  >> get delivery generate DO list
+INFO - 2026-08-03 15:58:46 -->  >> get delivery balance do data
+INFO - 2026-08-03 15:58:46 -->  >> get delivery finished picking data
+INFO - 2026-08-03 15:58:46 -->  >> get delivery on process list
+INFO - 2026-08-03 15:58:50 -->  >> get delivery sap stock data
+INFO - 2026-08-03 15:58:54 -->  >> get delivery sap stock data
+DEBUG - 2026-08-03 16:04:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 16:04:39 -->  > parsing palletizing data table
+INFO - 2026-08-03 16:04:42 -->  > parsing palletizing data table
+INFO - 2026-08-03 16:04:58 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 16:05:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 16:05:55 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 16:06:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 16:06:34 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 16:07:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 16:07:27 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 16:13:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 16:13:23 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 16:14:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 16:14:02 -->  > parsing palletizing data table
+DEBUG - 2026-08-03 16:15:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-03 16:15:07 -->  > parsing palletizing data table
+INFO - 2026-08-03 16:15:14 -->  > parsing palletizing data table
+INFO - 2026-08-03 16:15:20 -->  > parsing palletizing data table
+INFO - 2026-08-03 16:16:10 -->  > parsing palletizing data table
+INFO - 2026-08-03 16:16:15 -->  > parsing palletizing data table
+INFO - 2026-08-03 16:16:51 -->  > parsing palletizing data table
+ERROR - 2026-08-03 16:16:51 --> ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(57): App\Models\ReportModel->get_palletizing_data(NULL, NULL, '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-03 16:16:51 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(57): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 16:16:51 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(57): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-03 16:16:51 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= ''
+                                ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  invalid input syntax for type timestamp: &quot;&quot;
+LINE 3: WHERE &quot;created_date&quot; &gt;= \'\'
+                                ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'\'
+AND "created_date" <= \'\'
+AND  "item_code" LIKE \'%%%%\' ESCAPE \'!\'
+AND  "lot_no" LIKE \'%%%%\' ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  "item_code" LIKE :item_code: ESCAPE \'!\'
+AND  "lot_no" LIKE :lot_no: ESCAPE \'!\'
+ORDER BY "id" DESC
+ LIMIT 2000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(59): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(57): App\Models\ReportModel->get_palletizing_data(null, null, '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-03 16:17:08 -->  > parsing palletizing data table

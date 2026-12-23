@@ -1,0 +1,325 @@
+INFO - 2026-08-06 07:49:14 -->  > parsing movement data table
+CRITICAL - 2026-08-06 07:49:15 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 80
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(128): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', null, null, '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-06 08:30:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 08:30:52 -->  > parsing movement data table
+CRITICAL - 2026-08-06 08:30:52 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 80
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(128): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', null, null, '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-06 08:46:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 08:46:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 08:48:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 08:48:21 -->  > parsing movement data table
+CRITICAL - 2026-08-06 08:48:21 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 80
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(128): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', null, null, '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-06 09:07:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 09:07:04 -->  > parsing movement data table
+CRITICAL - 2026-08-06 09:07:04 --> ErrorException: Undefined variable $rack
+[Method: GET, Route: report/get_movement_report]
+in APPPATH/Models/ReportModel.php on line 80.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $rack', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php', 80)
+ 2 APPPATH/Controllers/ReportController.php(130): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-06 09:07:20 -->  > parsing movement data table
+CRITICAL - 2026-08-06 09:07:20 --> ErrorException: Undefined variable $rack
+[Method: GET, Route: report/get_movement_report]
+in APPPATH/Models/ReportModel.php on line 80.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $rack', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php', 80)
+ 2 APPPATH/Controllers/ReportController.php(130): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-06 09:07:42 -->  > parsing movement data table
+ERROR - 2026-08-06 09:07:42 --> ErrorException: pg_query(): Query failed: ERROR:  column &quot;rack_source&quot; does not exist
+LINE 8: AND  rack_source  ILIKE '%%' ESCAPE '!' 
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(130): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-06 09:07:42 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;rack_source&quot; does not exist
+LINE 8: AND  rack_source  ILIKE '%%' ESCAPE '!' 
+             ^
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack_source  ILIKE :rack_source: ESCAPE \'!\' 
+AND  rack_dest  ILIKE :rack_dest: ESCAPE \'!\' 
+AND  pallet_source  ILIKE :pallet_source: ESCAPE \'!\' 
+AND  pallet_dest  ILIKE :pallet_dest: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(130): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-06 09:07:42 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;rack_source&quot; does not exist
+LINE 8: AND  rack_source  ILIKE '%%' ESCAPE '!' 
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack_source  ILIKE :rack_source: ESCAPE \'!\' 
+AND  rack_dest  ILIKE :rack_dest: ESCAPE \'!\' 
+AND  pallet_source  ILIKE :pallet_source: ESCAPE \'!\' 
+AND  pallet_dest  ILIKE :pallet_dest: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(130): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-06 09:07:42 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column &quot;rack_source&quot; does not exist
+LINE 8: AND  rack_source  ILIKE '%%' ESCAPE '!' 
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column &quot;rack_source&quot; does not exist
+LINE 8: AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack_source  ILIKE :rack_source: ESCAPE \'!\' 
+AND  rack_dest  ILIKE :rack_dest: ESCAPE \'!\' 
+AND  pallet_source  ILIKE :pallet_source: ESCAPE \'!\' 
+AND  pallet_dest  ILIKE :pallet_dest: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(130): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-06 09:08:17 -->  > parsing movement data table
+INFO - 2026-08-06 09:08:22 -->  > parsing movement data table
+INFO - 2026-08-06 09:08:29 -->  > parsing movement data table
+CRITICAL - 2026-08-06 09:08:29 --> ErrorException: Undefined array key "doc_number"
+[Method: GET, Route: report/get_movement_report]
+in APPPATH/Controllers/ReportController.php on line 139.
+ 1 APPPATH/Controllers/ReportController.php(139): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "doc_number"', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php', 139)
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-06 09:31:56 -->  > parsing movement data table
+CRITICAL - 2026-08-06 09:31:57 --> ErrorException: Undefined array key "doc_number"
+[Method: GET, Route: report/get_movement_report]
+in APPPATH/Controllers/ReportController.php on line 139.
+ 1 APPPATH/Controllers/ReportController.php(139): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "doc_number"', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php', 139)
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-06 09:32:32 -->  > parsing movement data table
+DEBUG - 2026-08-06 09:33:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 09:33:39 -->  > parsing movement data table
+INFO - 2026-08-06 09:33:43 -->  > parsing movement data table
+INFO - 2026-08-06 09:33:49 -->  > parsing movement data table
+DEBUG - 2026-08-06 09:34:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 09:34:33 -->  > parsing movement data table
+INFO - 2026-08-06 09:34:37 -->  > parsing movement data table
+INFO - 2026-08-06 09:36:03 -->  > parsing movement data table
+INFO - 2026-08-06 09:36:14 -->  > parsing movement data table
+INFO - 2026-08-06 09:51:53 -->  > parsing movement data table
+INFO - 2026-08-06 09:51:56 -->  > parsing movement data table
+INFO - 2026-08-06 09:52:07 -->  > parsing movement data table
+INFO - 2026-08-06 09:52:24 -->  > parsing movement data table
+INFO - 2026-08-06 09:52:33 -->  > parsing movement data table
+INFO - 2026-08-06 09:52:42 -->  > parsing movement data table
+INFO - 2026-08-06 09:52:51 -->  > parsing movement data table
+DEBUG - 2026-08-06 09:53:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 09:53:09 -->  > parsing movement data table
+DEBUG - 2026-08-06 09:53:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 09:53:20 -->  > parsing movement data table
+DEBUG - 2026-08-06 10:05:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 10:05:41 -->  > parsing movement data table
+DEBUG - 2026-08-06 10:05:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 10:05:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 10:05:55 -->  > parsing palletizing data table
+DEBUG - 2026-08-06 10:06:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 10:06:00 -->  > parsing movement data table
+DEBUG - 2026-08-06 13:39:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 13:39:02 -->  > parsing movement data table
+DEBUG - 2026-08-06 13:40:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 13:40:11 -->  > parsing movement data table
+DEBUG - 2026-08-06 13:40:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 13:40:20 -->  > parsing palletizing data table
+DEBUG - 2026-08-06 16:16:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:17:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:18:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:18:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:19:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:19:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:20:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:20:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:20:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:20:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:20:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:21:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:21:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:21:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:22:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:22:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:22:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-06 16:22:37 -->  > parsing movement data table
+DEBUG - 2026-08-06 16:22:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 16:23:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 21:26:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 21:26:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 21:26:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-06 21:26:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

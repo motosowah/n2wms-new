@@ -1,0 +1,38 @@
+DEBUG - 2026-08-02 07:38:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 07:38:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 07:38:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 07:38:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 07:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-02 07:38:49 -->  > parsing stock data table
+DEBUG - 2026-08-02 07:38:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-02 07:38:55 -->  >> get delivery sap stock data
+INFO - 2026-08-02 07:38:55 -->  >> get delivery generate DO list
+INFO - 2026-08-02 07:38:55 -->  >> get delivery on process list
+INFO - 2026-08-02 07:38:55 -->  >> get delivery finished picking data
+INFO - 2026-08-02 07:38:55 -->  >> get delivery balance do data
+INFO - 2026-08-02 07:39:01 -->  >> get delivery on process list
+DEBUG - 2026-08-02 07:39:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 07:39:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 20:20:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 20:20:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-02 20:21:00 -->  >> get delivery generate DO list
+INFO - 2026-08-02 20:21:00 -->  >> get delivery sap stock data
+INFO - 2026-08-02 20:21:00 -->  >> get delivery on process list
+INFO - 2026-08-02 20:21:00 -->  >> get delivery finished picking data
+INFO - 2026-08-02 20:21:00 -->  >> get delivery balance do data
+DEBUG - 2026-08-02 20:24:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 20:24:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-02 20:27:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-02 20:27:15 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:41:36 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:42:42 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:42:44 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:43:27 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:47:51 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:47:56 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:48:27 -->  > parsing palletizing data table
+INFO - 2026-08-02 20:48:50 -->  > parsing palletizing data table
+INFO - 2026-08-02 21:36:10 -->  > parsing palletizing data table
+INFO - 2026-08-02 21:36:29 -->  > parsing palletizing data table
+INFO - 2026-08-02 21:36:33 -->  > parsing palletizing data table
+INFO - 2026-08-02 21:37:00 -->  > parsing palletizing data table

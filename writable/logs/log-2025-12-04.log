@@ -1,0 +1,121 @@
+ERROR - 2025-12-04 08:53:22 --> ErrorException: pg_query(): Query failed: ERROR:  null value in column &quot;item_code&quot; of relation &quot;test_items&quot; violates not-null constraint
+DETAIL:  Failing row contains (13, null, null). in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'INSERT INTO "te...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO "te...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO "te...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO "te...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/BaseModel.php(843): CodeIgniter\Model->doInsert(Array)
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Model.php(800): CodeIgniter\BaseModel->insert(Array, true)
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/TestController.php(35): CodeIgniter\Model->insert(Array)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\TestController->store_item()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TestController))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#13 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#14 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#15 {main}
+CRITICAL - 2025-12-04 08:53:22 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  null value in column &quot;item_code&quot; of relation &quot;test_items&quot; violates not-null constraint
+DETAIL:  Failing row contains (13, null, null).
+[Method: GET, Route: test/store_item]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO "test_items" ("item_code", "item_name") VALUES (:item_code:, :item_name:)', [...], false)
+ 2 SYSTEMPATH/Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH/BaseModel.php(843): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH/Model.php(800): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH/Controllers/TestController.php(35): CodeIgniter\Model->insert([...])
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\TestController->store_item()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TestController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-04 08:53:22 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  null value in column &quot;item_code&quot; of relation &quot;test_items&quot; violates not-null constraint
+DETAIL:  Failing row contains (13, null, null).
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO "test_items" ("item_code", "item_name") VALUES (NULL, NULL)')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO "test_items" ("item_code", "item_name") VALUES (NULL, NULL)')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO "test_items" ("item_code", "item_name") VALUES (:item_code:, :item_name:)', [...], false)
+ 4 SYSTEMPATH/Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH/BaseModel.php(843): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH/Model.php(800): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH/Controllers/TestController.php(35): CodeIgniter\Model->insert([...])
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\TestController->store_item()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TestController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-04 08:53:22 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  null value in column &quot;item_code&quot; of relation &quot;test_items&quot; violates not-null constraint
+DETAIL:  Failing row contains (13, null, null).
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  null value in column &quot;item_code&quot; of relation &quot;test_items&quot; violates not-null constraint
+DETAIL:  Failing row contains (13, null, null).', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'INSERT INTO "test_items" ("item_code", "item_name") VALUES (NULL, NULL)')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO "test_items" ("item_code", "item_name") VALUES (NULL, NULL)')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO "test_items" ("item_code", "item_name") VALUES (NULL, NULL)')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(2345): CodeIgniter\Database\BaseConnection->query('INSERT INTO "test_items" ("item_code", "item_name") VALUES (:item_code:, :item_name:)', [...], false)
+ 6 SYSTEMPATH/Model.php(394): CodeIgniter\Database\BaseBuilder->insert()
+ 7 SYSTEMPATH/BaseModel.php(843): CodeIgniter\Model->doInsert([...])
+ 8 SYSTEMPATH/Model.php(800): CodeIgniter\BaseModel->insert([...], true)
+ 9 APPPATH/Controllers/TestController.php(35): CodeIgniter\Model->insert([...])
+10 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\TestController->store_item()
+11 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TestController))
+12 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2025-12-04 10:48:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-12-04 10:49:00 --> ErrorException: Undefined variable $result
+[Method: GET, Route: test/api]
+in APPPATH/Controllers/TestController.php on line 24.
+ 1 APPPATH/Controllers/TestController.php(24): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $result', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/TestController.php', 24)
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\TestController->api_test()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TestController))
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-04 10:49:13 --> ErrorException: Undefined variable $result
+[Method: GET, Route: test/api]
+in APPPATH/Controllers/TestController.php on line 24.
+ 1 APPPATH/Controllers/TestController.php(24): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $result', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/TestController.php', 24)
+ 2 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\TestController->api_test()
+ 3 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TestController))
+ 4 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2025-12-04 14:44:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:30:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:30:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:30:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:30:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:58:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:58:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-12-04 15:58:45 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "mobile/staging_view.php"
+[Method: GET, Route: mobile/staging]
+in SYSTEMPATH/Exceptions/FrameworkException.php on line 39.
+ 1 SYSTEMPATH/View/View.php(212): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('mobile/staging_view.php')
+ 2 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('mobile/staging_view', [], true)
+ 3 APPPATH/Controllers/MobileController.php(58): view('mobile/staging_view', [...])
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\MobileController->staging()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\MobileController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2025-12-04 15:59:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:59:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:59:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:59:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:59:29 --> 0
+DEBUG - 2025-12-04 15:59:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:59:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 15:59:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 16:00:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 16:00:25 --> 1
+DEBUG - 2025-12-04 16:00:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-04 16:00:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

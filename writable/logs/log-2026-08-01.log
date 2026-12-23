@@ -1,0 +1,63 @@
+DEBUG - 2026-08-01 07:20:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 07:20:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 07:21:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 07:21:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 18:15:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 18:15:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 18:15:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 18:15:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 18:15:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-01 18:15:32 -->  >> get delivery sap stock data
+INFO - 2026-08-01 18:15:32 -->  >> get delivery generate DO list
+INFO - 2026-08-01 18:15:32 -->  >> get delivery on process list
+INFO - 2026-08-01 18:15:32 -->  >> get delivery finished picking data
+INFO - 2026-08-01 18:15:33 -->  >> get delivery balance do data
+INFO - 2026-08-01 18:15:42 -->  >> get delivery sap stock data
+INFO - 2026-08-01 18:31:11 -->  >> get delivery sap stock data
+INFO - 2026-08-01 18:31:37 -->  >> get delivery generate DO list
+INFO - 2026-08-01 18:31:50 -->  >> get delivery on process list
+DEBUG - 2026-08-01 18:32:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-01 18:32:17 -->  >> get delivery sap stock data
+INFO - 2026-08-01 18:32:17 -->  >> get delivery generate DO list
+INFO - 2026-08-01 18:32:17 -->  >> get delivery on process list
+INFO - 2026-08-01 18:32:18 -->  >> get delivery balance do data
+INFO - 2026-08-01 18:32:18 -->  >> get delivery finished picking data
+DEBUG - 2026-08-01 18:34:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 18:35:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 20:14:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-08-01 20:14:46 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "report/palletizing.php"
+[Method: GET, Route: report/palletizing]
+in SYSTEMPATH/Exceptions/FrameworkException.php on line 39.
+ 1 SYSTEMPATH/View/View.php(212): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('report/palletizing.php')
+ 2 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('report/palletizing', [], true)
+ 3 APPPATH/Controllers/ReportController.php(28): view('report/palletizing', [...])
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->palletizing()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-01 20:15:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 20:57:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-01 20:57:13 -->  > parsing stock data table
+DEBUG - 2026-08-01 20:58:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-01 20:58:06 -->  > parsing stock data table
+DEBUG - 2026-08-01 20:58:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-01 20:58:56 -->  > parsing stock data table
+DEBUG - 2026-08-01 20:59:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-01 20:59:25 -->  > parsing stock data table
+DEBUG - 2026-08-01 21:04:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-08-01 21:04:27 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "report/palletizing_view.php"
+[Method: GET, Route: report/palletizing]
+in SYSTEMPATH/Exceptions/FrameworkException.php on line 39.
+ 1 SYSTEMPATH/View/View.php(212): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('report/palletizing_view.php')
+ 2 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('report/palletizing_view', [], true)
+ 3 APPPATH/Controllers/ReportController.php(28): view('report/palletizing_view', [...])
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->palletizing()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-01 21:04:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-01 21:05:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

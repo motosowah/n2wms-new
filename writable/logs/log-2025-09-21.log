@@ -1,0 +1,374 @@
+DEBUG - 2025-09-21 13:36:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:36:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:36:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:37:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:37:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:37:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:37:47 -->  > checking pallet code A00000021
+DEBUG - 2025-09-21 13:37:47 --> 1
+DEBUG - 2025-09-21 13:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:38:48 -->  > checking pallet code A00000021
+DEBUG - 2025-09-21 13:38:48 --> 1
+DEBUG - 2025-09-21 13:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:38:48 -->  > checking rack code 1A-10-3
+DEBUG - 2025-09-21 13:38:48 --> 1
+INFO - 2025-09-21 13:38:52 -->  > saving palletizing data from mobile device
+DEBUG - 2025-09-21 13:38:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:38:52 --> Array
+(
+    [transaction] => production receipt
+    [doc_no] => NO_DOC
+    [pallet] => A00000021
+    [rack] => 1A-10-3
+    [items_list] => Array
+        (
+            [0] => Array
+                (
+                    [item_code] => M1AF03000043
+                    [lot_no] => 1A2520344G
+                    [total_qty] => 180
+                )
+
+        )
+
+)
+
+DEBUG - 2025-09-21 13:38:52 --> lot_no: '1A2520344G'
+INFO - 2025-09-21 13:38:52 -->  > inserting stock data
+DEBUG - 2025-09-21 13:38:52 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AF03000043', '1A2520344G', 'A00000021', '1A-10-3', 0, 0, 'mardhika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-09-21 13:38:52 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-09-21 13:38:52 -->  > calculating stock data qty
+DEBUG - 2025-09-21 13:38:52 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF03000043' AND lot_no = '1A2520344G' AND pallet_code = 'A00000021' AND str_location = '1A-10-3') + 180, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AF03000043' AND lot_no = '1A2520344G' AND pallet_code = 'A00000021' AND str_location = '1A-10-3') + 0,
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AF03000043' AND lot_no = '1A2520344G' AND pallet_code = 'A00000021' AND str_location = '1A-10-3'
+INFO - 2025-09-21 13:38:52 -->  > stock data updated
+INFO - 2025-09-21 13:38:52 -->  > insert palletizing data history
+DEBUG - 2025-09-21 13:38:52 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('production receipt', 'NO_DOC', 'A00000021', '1A-10-3', 'M1AF03000043', '1A2520344G', 180, 'mardhika')
+INFO - 2025-09-21 13:38:52 -->  > palletizing history saved
+DEBUG - 2025-09-21 13:38:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:38:53 -->  > clearing temporary palletizing item for username mardhika
+INFO - 2025-09-21 13:38:53 --> 1 rows updated
+DEBUG - 2025-09-21 13:38:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:40:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:40:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:40:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:40:51 -->  > checking pallet code A00000021
+DEBUG - 2025-09-21 13:40:51 --> 1
+DEBUG - 2025-09-21 13:40:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:40:52 -->  > checking rack code TEMP_REC
+DEBUG - 2025-09-21 13:40:52 --> 1
+DEBUG - 2025-09-21 13:40:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:41:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:41:20 --> 0
+DEBUG - 2025-09-21 13:41:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:41:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:44:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:44:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:44:42 --> 1
+DEBUG - 2025-09-21 13:44:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:44:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:44:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:45:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:47:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:47:20 -->  > updating temporary palletizing item 40
+INFO - 2025-09-21 13:47:20 --> 1 rows updated
+DEBUG - 2025-09-21 13:47:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:47:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:55:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:55:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:55:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:55:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:55:29 -->  > updating temporary palletizing item 39
+INFO - 2025-09-21 13:55:29 --> 1 rows updated
+DEBUG - 2025-09-21 13:55:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:55:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:55:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:56:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:56:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 13:56:29 -->  > updating temporary palletizing item 39
+INFO - 2025-09-21 13:56:29 --> 1 rows updated
+DEBUG - 2025-09-21 13:56:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:56:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:57:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 13:57:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:02:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:02:37 -->  > checking pallet code A00000021
+DEBUG - 2025-09-21 14:02:37 --> 1
+DEBUG - 2025-09-21 14:02:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:02:37 -->  > checking rack code 3J-1-4
+DEBUG - 2025-09-21 14:02:37 --> 1
+INFO - 2025-09-21 14:02:42 -->  > saving palletizing data from mobile device
+DEBUG - 2025-09-21 14:02:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:02:42 --> Array
+(
+    [transaction] => production receipt
+    [doc_no] => NO_DOC
+    [pallet] => A00000021
+    [rack] => 3J-1-4
+    [items_list] => Array
+        (
+            [0] => Array
+                (
+                    [item_code] => M1AR05100002
+                    [lot_no] => ASFAASD
+                    [total_qty] => 40
+                )
+
+            [1] => Array
+                (
+                    [item_code] => M1AR05100000
+                    [lot_no] => RHGSDFGDS
+                    [total_qty] => 75
+                )
+
+        )
+
+)
+
+DEBUG - 2025-09-21 14:02:42 --> lot_no: 'ASFAASD'
+INFO - 2025-09-21 14:02:42 -->  > inserting stock data
+DEBUG - 2025-09-21 14:02:42 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AR05100002', 'ASFAASD', 'A00000021', '3J-1-4', 0, 0, 'mardhika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-09-21 14:02:42 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-09-21 14:02:42 -->  > calculating stock data qty
+DEBUG - 2025-09-21 14:02:42 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100002' AND lot_no = 'ASFAASD' AND pallet_code = 'A00000021' AND str_location = '3J-1-4') + 40, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AR05100002' AND lot_no = 'ASFAASD' AND pallet_code = 'A00000021' AND str_location = '3J-1-4') + 0,
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100002' AND lot_no = 'ASFAASD' AND pallet_code = 'A00000021' AND str_location = '3J-1-4'
+INFO - 2025-09-21 14:02:42 -->  > stock data updated
+INFO - 2025-09-21 14:02:42 -->  > insert palletizing data history
+DEBUG - 2025-09-21 14:02:42 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('production receipt', 'NO_DOC', 'A00000021', '3J-1-4', 'M1AR05100002', 'ASFAASD', 40, 'mardhika')
+INFO - 2025-09-21 14:02:42 -->  > palletizing history saved
+DEBUG - 2025-09-21 14:02:42 --> lot_no: 'RHGSDFGDS'
+INFO - 2025-09-21 14:02:42 -->  > inserting stock data
+DEBUG - 2025-09-21 14:02:42 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AR05100000', 'RHGSDFGDS', 'A00000021', '3J-1-4', 0, 0, 'mardhika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-09-21 14:02:42 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-09-21 14:02:42 -->  > calculating stock data qty
+DEBUG - 2025-09-21 14:02:42 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'RHGSDFGDS' AND pallet_code = 'A00000021' AND str_location = '3J-1-4') + 75, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'RHGSDFGDS' AND pallet_code = 'A00000021' AND str_location = '3J-1-4') + 0,
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'RHGSDFGDS' AND pallet_code = 'A00000021' AND str_location = '3J-1-4'
+INFO - 2025-09-21 14:02:42 -->  > stock data updated
+INFO - 2025-09-21 14:02:42 -->  > insert palletizing data history
+DEBUG - 2025-09-21 14:02:42 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('production receipt', 'NO_DOC', 'A00000021', '3J-1-4', 'M1AR05100000', 'RHGSDFGDS', 75, 'mardhika')
+INFO - 2025-09-21 14:02:42 -->  > palletizing history saved
+DEBUG - 2025-09-21 14:02:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:02:42 -->  > clearing temporary palletizing item for username mardhika
+INFO - 2025-09-21 14:02:43 --> 2 rows updated
+DEBUG - 2025-09-21 14:02:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:03:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:04:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:04:28 --> 0
+DEBUG - 2025-09-21 14:04:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:04:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:04:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:04:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:04:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:04:53 -->  > parsing stock data table
+INFO - 2025-09-21 14:04:56 -->  > parsing stock data table
+DEBUG - 2025-09-21 14:04:57 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2025-09-21 14:05:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:05:03 -->  > updating temporary palletizing item 41
+INFO - 2025-09-21 14:05:03 --> 1 rows updated
+DEBUG - 2025-09-21 14:05:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:05:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:05:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:05:05 -->  > checking pallet code A00001432
+DEBUG - 2025-09-21 14:05:05 --> 1
+DEBUG - 2025-09-21 14:05:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:05:05 -->  > checking rack code TEMP_REC
+DEBUG - 2025-09-21 14:05:05 --> 1
+INFO - 2025-09-21 14:05:07 -->  > saving palletizing data from mobile device
+DEBUG - 2025-09-21 14:05:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 14:05:07 --> Array
+(
+    [transaction] => sales return
+    [doc_no] => NO_DOC
+    [pallet] => A00001432
+    [rack] => TEMP_REC
+    [items_list] => Array
+        (
+            [0] => Array
+                (
+                    [item_code] => M1AF02109083
+                    [lot_no] => 1A2560124G
+                    [total_qty] => 45
+                )
+
+        )
+
+)
+
+DEBUG - 2025-09-21 14:05:07 --> lot_no: '1A2560124G'
+INFO - 2025-09-21 14:05:08 -->  > inserting stock data
+DEBUG - 2025-09-21 14:05:08 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AF02109083', '1A2560124G', 'A00001432', 'TEMP_REC', 0, 0, 'mardhika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-09-21 14:05:08 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-09-21 14:05:08 -->  > calculating stock data qty
+DEBUG - 2025-09-21 14:05:08 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF02109083' AND lot_no = '1A2560124G' AND pallet_code = 'A00001432' AND str_location = 'TEMP_REC') + 45, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AF02109083' AND lot_no = '1A2560124G' AND pallet_code = 'A00001432' AND str_location = 'TEMP_REC') + 0,
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AF02109083' AND lot_no = '1A2560124G' AND pallet_code = 'A00001432' AND str_location = 'TEMP_REC'
+INFO - 2025-09-21 14:05:08 -->  > stock data updated
+INFO - 2025-09-21 14:05:08 -->  > insert palletizing data history
+DEBUG - 2025-09-21 14:05:08 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('sales return', 'NO_DOC', 'A00001432', 'TEMP_REC', 'M1AF02109083', '1A2560124G', 45, 'mardhika')
+INFO - 2025-09-21 14:05:08 -->  > palletizing history saved
+DEBUG - 2025-09-21 14:05:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:05:08 -->  > clearing temporary palletizing item for username mardhika
+INFO - 2025-09-21 14:05:08 --> 1 rows updated
+DEBUG - 2025-09-21 14:05:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 14:05:14 -->  > parsing stock data table
+DEBUG - 2025-09-21 14:05:14 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2025-09-21 19:39:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:41:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:41:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:42:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:42:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:42:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:43:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:43:48 --> 0
+DEBUG - 2025-09-21 19:43:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:43:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:44:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 19:44:01 -->  > checking pallet code A00001234
+DEBUG - 2025-09-21 19:44:01 --> 1
+DEBUG - 2025-09-21 19:44:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 19:44:01 -->  > checking rack code TEMP_REC
+DEBUG - 2025-09-21 19:44:01 --> 1
+INFO - 2025-09-21 19:44:04 -->  > saving palletizing data from mobile device
+DEBUG - 2025-09-21 19:44:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 19:44:04 --> Array
+(
+    [transaction] => production receipt
+    [doc_no] => NO_DOC
+    [pallet] => A00001234
+    [rack] => TEMP_REC
+    [items_list] => Array
+        (
+            [0] => Array
+                (
+                    [item_code] => M1AF02807026
+                    [lot_no] => 1A2520544G
+                    [total_qty] => 774
+                )
+
+        )
+
+)
+
+DEBUG - 2025-09-21 19:44:04 --> lot_no: '1A2520544G'
+INFO - 2025-09-21 19:44:04 -->  > inserting stock data
+DEBUG - 2025-09-21 19:44:04 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AF02807026', '1A2520544G', 'A00001234', 'TEMP_REC', 0, 0, 'mardhika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-09-21 19:44:04 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-09-21 19:44:04 -->  > calculating stock data qty
+DEBUG - 2025-09-21 19:44:04 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF02807026' AND lot_no = '1A2520544G' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC') + 774, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AF02807026' AND lot_no = '1A2520544G' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC') + 0,
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AF02807026' AND lot_no = '1A2520544G' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC'
+INFO - 2025-09-21 19:44:04 -->  > stock data updated
+INFO - 2025-09-21 19:44:04 -->  > insert palletizing data history
+DEBUG - 2025-09-21 19:44:04 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('production receipt', 'NO_DOC', 'A00001234', 'TEMP_REC', 'M1AF02807026', '1A2520544G', 774, 'mardhika')
+INFO - 2025-09-21 19:44:04 -->  > palletizing history saved
+DEBUG - 2025-09-21 19:44:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 19:44:04 -->  > clearing temporary palletizing item for username mardhika
+INFO - 2025-09-21 19:44:04 --> 1 rows updated
+DEBUG - 2025-09-21 19:44:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 20:07:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 20:07:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 20:07:49 --> 0
+DEBUG - 2025-09-21 20:07:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 20:07:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 20:08:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 20:08:01 -->  > checking pallet code A00000451
+DEBUG - 2025-09-21 20:08:01 --> 1
+DEBUG - 2025-09-21 20:08:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 20:08:02 -->  > checking rack code TEMP_REC
+DEBUG - 2025-09-21 20:08:02 --> 1
+INFO - 2025-09-21 20:08:04 -->  > saving palletizing data from mobile device
+DEBUG - 2025-09-21 20:08:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 20:08:04 --> Array
+(
+    [transaction] => purchase receipt
+    [doc_no] => NO_DOC
+    [pallet] => A00000451
+    [rack] => TEMP_REC
+    [items_list] => Array
+        (
+            [0] => Array
+                (
+                    [item_code] => M1AR05800014
+                    [lot_no] => 3K1240
+                    [total_qty] => 225
+                )
+
+        )
+
+)
+
+DEBUG - 2025-09-21 20:08:04 --> lot_no: '3K1240'
+INFO - 2025-09-21 20:08:04 -->  > inserting stock data
+DEBUG - 2025-09-21 20:08:04 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AR05800014', '3K1240', 'A00000451', 'TEMP_REC', 0, 0, 'mardhika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-09-21 20:08:04 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-09-21 20:08:04 -->  > calculating stock data qty
+DEBUG - 2025-09-21 20:08:04 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05800014' AND lot_no = '3K1240' AND pallet_code = 'A00000451' AND str_location = 'TEMP_REC') + 225, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AR05800014' AND lot_no = '3K1240' AND pallet_code = 'A00000451' AND str_location = 'TEMP_REC') + 0,
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05800014' AND lot_no = '3K1240' AND pallet_code = 'A00000451' AND str_location = 'TEMP_REC'
+INFO - 2025-09-21 20:08:04 -->  > stock data updated
+INFO - 2025-09-21 20:08:04 -->  > insert palletizing data history
+DEBUG - 2025-09-21 20:08:04 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('purchase receipt', 'NO_DOC', 'A00000451', 'TEMP_REC', 'M1AR05800014', '3K1240', 225, 'mardhika')
+INFO - 2025-09-21 20:08:04 -->  > palletizing history saved
+DEBUG - 2025-09-21 20:08:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-21 20:08:05 -->  > clearing temporary palletizing item for username mardhika
+INFO - 2025-09-21 20:08:05 --> 1 rows updated
+DEBUG - 2025-09-21 20:08:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:14:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:16:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:16:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:16:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:16:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:17:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:17:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:18:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:19:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:23:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:23:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:23:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:24:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:24:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:24:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:24:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:25:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:25:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-21 21:28:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-09-21 21:28:50 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "mobile/staging_view.php"
+[Method: GET, Route: mobile/staging]
+in SYSTEMPATH/Exceptions/FrameworkException.php on line 39.
+ 1 SYSTEMPATH/View/View.php(212): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('mobile/staging_view.php')
+ 2 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('mobile/staging_view', [], true)
+ 3 APPPATH/Controllers/MobileController.php(58): view('mobile/staging_view', [...])
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\MobileController->staging()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\MobileController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

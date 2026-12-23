@@ -1,0 +1,74 @@
+DEBUG - 2025-09-17 13:55:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:55:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:56:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:56:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:56:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:56:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:56:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:57:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2025-09-17 13:57:26 -->  > invalid barcode length (0 chars)
+DEBUG - 2025-09-17 13:57:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:57:56 --> 0
+DEBUG - 2025-09-17 13:57:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:57:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:58:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-17 13:58:36 -->  > checking pallet code A00001234
+DEBUG - 2025-09-17 13:58:36 --> 1
+DEBUG - 2025-09-17 13:58:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-17 13:58:36 -->  > checking rack code 3A-1-1
+DEBUG - 2025-09-17 13:58:36 --> 1
+INFO - 2025-09-17 13:58:41 -->  > saving palletizing data from mobile device
+DEBUG - 2025-09-17 13:58:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:58:41 --> Array
+(
+    [transaction] => production receipt
+    [doc_no] => NO_DOC
+    [pallet] => A00001234
+    [rack] => 3A-1-1
+    [items_list] => Array
+        (
+            [0] => Array
+                (
+                    [item_code] => M1AF02807026
+                    [lot_no] => 1A2520612G
+                    [total_qty] => 108
+                )
+
+        )
+
+)
+
+DEBUG - 2025-09-17 13:58:41 --> lot_no: '1A2520612G'
+INFO - 2025-09-17 13:58:41 -->  > inserting stock data
+DEBUG - 2025-09-17 13:58:41 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AF02807026', '1A2520612G', 'A00001234', '3A-1-1', 0, 0, 'dika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-09-17 13:58:41 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-09-17 13:58:41 -->  > calculating stock data qty
+DEBUG - 2025-09-17 13:58:41 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF02807026' AND lot_no = '1A2520612G' AND pallet_code = 'A00001234' AND str_location = '3A-1-1') + 108, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AF02807026' AND lot_no = '1A2520612G' AND pallet_code = 'A00001234' AND str_location = '3A-1-1') + 0,
+            last_updated_by = 'dika' 
+            WHERE item_code = 'M1AF02807026' AND lot_no = '1A2520612G' AND pallet_code = 'A00001234' AND str_location = '3A-1-1'
+INFO - 2025-09-17 13:58:41 -->  > stock data updated
+INFO - 2025-09-17 13:58:41 -->  > insert palletizing data history
+DEBUG - 2025-09-17 13:58:41 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('production receipt', 'NO_DOC', 'A00001234', '3A-1-1', 'M1AF02807026', '1A2520612G', 108, 'dika')
+INFO - 2025-09-17 13:58:41 -->  > palletizing history saved
+DEBUG - 2025-09-17 13:58:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-17 13:58:41 -->  > clearing temporary palletizing item for username dika
+INFO - 2025-09-17 13:58:42 --> 1 rows updated
+DEBUG - 2025-09-17 13:58:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:58:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:58:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:58:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 13:58:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:20:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:22:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:22:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:23:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:36:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:37:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:37:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:37:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:39:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:39:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-17 14:40:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

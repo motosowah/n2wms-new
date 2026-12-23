@@ -1,0 +1,343 @@
+DEBUG - 2026-12-15 14:35:35 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%708%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2026-12-15 14:35:36 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%708%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 14:35:37 -->  > checking pallet code A00000708
+INFO - 2026-12-15 14:35:37 -->  - pallet code A00000708 valid
+INFO - 2026-12-15 14:35:37 -->  > get rack list from pallet A00000708
+DEBUG - 2026-12-15 14:35:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 14:35:38 -->  > checking pallet code A00000708
+INFO - 2026-12-15 14:35:38 -->  - pallet code A00000708 valid
+INFO - 2026-12-15 14:35:38 -->  > get rack list from pallet A00000708
+INFO - 2026-12-15 14:35:38 -->  > get item from pallet A00000708
+DEBUG - 2026-12-15 14:35:39 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000708%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 14:35:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 14:35:54 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%841%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 14:35:55 -->  > checking pallet code A00000841
+INFO - 2026-12-15 14:35:55 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 14:35:55 -->  > checking pallet code A00000841
+INFO - 2026-12-15 14:35:55 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 14:36:34 -->  > checking rack code 3K-10-1
+INFO - 2026-12-15 14:36:34 -->  - rack code 3K-10-1 valid
+INFO - 2026-12-15 14:36:36 -->  > saving splitting data
+DEBUG - 2026-12-15 14:36:36 --> ID1A
+DEBUG - 2026-12-15 14:36:36 --> [{"id":"2","plant":"ID1A","item_code":"M1AR05100000","item_desc":"3123 PERMANENT PINK FBB","lot_no":"P19030181","rack":"3B-19-3","pallet":"A00000708","qty_on_hand":"125.926","qty_allocated":"0.00000","qty_available":100}]
+DEBUG - 2026-12-15 14:36:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 14:36:36 -->  > moving stock data
+INFO - 2026-12-15 14:36:36 -->  > updating stock index
+INFO - 2026-12-15 14:36:36 -->  - stock index updated
+INFO - 2026-12-15 14:36:36 -->  > calculating destination stock data
+DEBUG - 2026-12-15 14:36:36 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000841' AND str_location = '3K-10-1') + 100, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000841' AND str_location = '3K-10-1'
+INFO - 2026-12-15 14:36:36 -->  - destination stock data updated
+INFO - 2026-12-15 14:36:36 -->  > calculating source stock data
+DEBUG - 2026-12-15 14:36:36 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000040' AND str_location = '3B-19-3') - 100, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000040' AND str_location = '3B-19-3'
+INFO - 2026-12-15 14:36:36 -->  - source stock data updated
+INFO - 2026-12-15 14:36:36 -->  > inserting stock movement history
+INFO - 2026-12-15 14:36:36 -->  - stock movement history saved
+DEBUG - 2026-12-15 14:36:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 14:36:43 -->  > parsing stock data table
+DEBUG - 2026-12-15 14:36:44 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+INFO - 2026-12-15 14:38:01 -->  > parsing stock data table
+DEBUG - 2026-12-15 14:38:01 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%M1AR05100000%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2026-12-15 14:47:04 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%708%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2026-12-15 14:47:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 14:47:08 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%708%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 14:47:08 -->  > checking pallet code 708
+INFO - 2026-12-15 14:47:08 -->  - pallet code 708 not found
+DEBUG - 2026-12-15 14:47:14 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%708%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 14:47:15 -->  > checking pallet code A00000708
+INFO - 2026-12-15 14:47:15 -->  - pallet code A00000708 valid
+INFO - 2026-12-15 14:47:15 -->  > get rack list from pallet A00000708
+INFO - 2026-12-15 14:47:15 -->  > checking pallet code A00000708
+INFO - 2026-12-15 14:47:15 -->  - pallet code A00000708 valid
+INFO - 2026-12-15 14:47:15 -->  > get rack list from pallet A00000708
+DEBUG - 2026-12-15 14:47:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 14:47:16 -->  > checking pallet code A00000708
+INFO - 2026-12-15 14:47:16 -->  - pallet code A00000708 valid
+INFO - 2026-12-15 14:47:16 -->  > get rack list from pallet A00000708
+INFO - 2026-12-15 14:47:16 -->  > get item from pallet A00000708
+DEBUG - 2026-12-15 14:47:16 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000708%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 14:48:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 14:48:11 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%25%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 14:48:12 -->  > checking pallet code A00000025
+INFO - 2026-12-15 14:48:12 -->  - pallet code A00000025 valid
+INFO - 2026-12-15 14:48:12 -->  > checking pallet code A00000025
+INFO - 2026-12-15 14:48:12 -->  - pallet code A00000025 valid
+INFO - 2026-12-15 14:48:23 -->  > saving splitting data
+DEBUG - 2026-12-15 14:48:23 --> ID1A
+DEBUG - 2026-12-15 14:48:23 --> [{"id":"2","plant":"ID1A","item_code":"M1AR05100000","item_desc":"3123 PERMANENT PINK FBB","lot_no":"P19030181","rack":"3B-19-3","pallet":"A00000708","qty_on_hand":"125.926","qty_allocated":"0.00000","qty_available":25}]
+DEBUG - 2026-12-15 14:48:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 14:48:23 -->  > moving stock data
+INFO - 2026-12-15 14:48:23 -->  > updating stock index
+INFO - 2026-12-15 14:48:23 -->  - stock index updated
+INFO - 2026-12-15 14:48:23 -->  > calculating destination stock data
+DEBUG - 2026-12-15 14:48:23 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000025' AND str_location = '3G-10-3') + 25, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000025' AND str_location = '3G-10-3'
+INFO - 2026-12-15 14:48:23 -->  - destination stock data updated
+INFO - 2026-12-15 14:48:23 -->  > calculating source stock data
+DEBUG - 2026-12-15 14:48:23 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000040' AND str_location = '3B-19-3') - 25, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000040' AND str_location = '3B-19-3'
+INFO - 2026-12-15 14:48:23 -->  - source stock data updated
+INFO - 2026-12-15 14:48:23 -->  > inserting stock movement history
+INFO - 2026-12-15 14:48:23 -->  - stock movement history saved
+DEBUG - 2026-12-15 14:48:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 14:49:05 -->  > parsing stock data table
+DEBUG - 2026-12-15 14:49:05 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%M1AR05100000%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+INFO - 2026-12-15 15:17:29 -->  > parsing stock data table
+DEBUG - 2026-12-15 15:17:30 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%M1AR05100000%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2026-12-15 15:27:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:27:59 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%841%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:28:00 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:28:00 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:28:00 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:28:00 -->  > get rack list from pallet A00000841
+INFO - 2026-12-15 15:28:00 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:28:00 -->  > get rack list from pallet A00000841
+DEBUG - 2026-12-15 15:28:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:28:01 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:28:01 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:28:01 -->  > get rack list from pallet A00000841
+INFO - 2026-12-15 15:28:01 -->  > get item from pallet A00000841
+DEBUG - 2026-12-15 15:28:01 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000841%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 15:28:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:28:17 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%3%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2026-12-15 15:28:18 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%3F%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2026-12-15 15:28:21 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%544%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:28:22 -->  > checking pallet code A00000544
+INFO - 2026-12-15 15:28:22 -->  - pallet code A00000544 valid
+INFO - 2026-12-15 15:28:22 -->  > checking pallet code A00000544
+INFO - 2026-12-15 15:28:22 -->  - pallet code A00000544 valid
+INFO - 2026-12-15 15:28:28 -->  > checking rack code 3K-1-2
+INFO - 2026-12-15 15:28:28 -->  - rack code 3K-1-2 valid
+INFO - 2026-12-15 15:28:29 -->  > saving splitting data
+DEBUG - 2026-12-15 15:28:29 --> ID1A
+DEBUG - 2026-12-15 15:28:29 --> [{"id":"1","plant":"ID1A","item_code":"M1AR05100000","item_desc":"3123 PERMANENT PINK FBB","lot_no":"P19030181","rack":"3K-10-1","pallet":"A00000841","qty_on_hand":"100","qty_allocated":"0","qty_available":25}]
+DEBUG - 2026-12-15 15:28:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:28:30 -->  ---------------------------------------------------------
+INFO - 2026-12-15 15:28:30 -->  >> MOVING STOCK ITEM M1AR05100000, LOT P19030181, QTY 25 FROM PALLET A00000040 RACK 3K-10-1 INTO PALLET A00000544 RACK 3K-1-2
+INFO - 2026-12-15 15:28:30 -->  ---------------------------------------------------------
+INFO - 2026-12-15 15:28:30 -->  > updating stock index
+INFO - 2026-12-15 15:28:30 -->  - stock index updated
+INFO - 2026-12-15 15:28:30 -->  > calculating destination stock data
+DEBUG - 2026-12-15 15:28:30 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000544' AND str_location = '3K-1-2') + 25, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000544' AND str_location = '3K-1-2'
+INFO - 2026-12-15 15:28:30 -->  - destination stock data updated
+INFO - 2026-12-15 15:28:30 -->  > calculating source stock data
+DEBUG - 2026-12-15 15:28:30 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000040' AND str_location = '3K-10-1') - 25, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000040' AND str_location = '3K-10-1'
+INFO - 2026-12-15 15:28:30 -->  - source stock data updated
+INFO - 2026-12-15 15:28:30 -->  > inserting stock movement history
+INFO - 2026-12-15 15:28:30 -->  - stock movement history saved
+INFO - 2026-12-15 15:30:01 -->  > parsing stock data table
+DEBUG - 2026-12-15 15:30:01 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%M1AR05100000%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2026-12-15 15:30:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:30:17 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%841%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:30:17 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:30:18 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:30:18 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:30:18 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:30:18 -->  > get rack list from pallet A00000841
+INFO - 2026-12-15 15:30:18 -->  > get rack list from pallet A00000841
+DEBUG - 2026-12-15 15:30:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:30:19 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:30:19 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:30:19 -->  > get rack list from pallet A00000841
+INFO - 2026-12-15 15:30:19 -->  > get item from pallet A00000841
+DEBUG - 2026-12-15 15:30:19 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000841%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 15:30:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:30:26 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:30:26 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:30:26 -->  > get item from pallet A00000841
+INFO - 2026-12-15 15:30:26 -->  > get rack list from pallet A00000841
+DEBUG - 2026-12-15 15:30:26 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000841%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 15:30:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:30:36 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%A00000841%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2026-12-15 15:39:44 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%A00000841%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2026-12-15 15:39:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:39:47 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:39:47 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:39:47 -->  > get rack list from pallet A00000841
+DEBUG - 2026-12-15 15:39:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:39:47 -->  > checking pallet code A00000841
+INFO - 2026-12-15 15:39:47 -->  - pallet code A00000841 valid
+INFO - 2026-12-15 15:39:47 -->  > get rack list from pallet A00000841
+INFO - 2026-12-15 15:39:47 -->  > get item from pallet A00000841
+DEBUG - 2026-12-15 15:39:48 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000841%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 15:39:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:39:59 -->  > saving splitting data
+DEBUG - 2026-12-15 15:39:59 --> ID1A
+DEBUG - 2026-12-15 15:39:59 --> [{"id":"1","plant":"ID1A","item_code":"M1AR05100000","item_desc":"3123 PERMANENT PINK FBB","lot_no":"P19030181","rack":"3K-10-1","pallet":"A00000841","qty_on_hand":"100","qty_allocated":"0","qty_available":75}]
+DEBUG - 2026-12-15 15:39:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:39:59 -->  ---------------------------------------------------------
+INFO - 2026-12-15 15:39:59 -->  >> MOVING STOCK ITEM M1AR05100000, LOT P19030181, QTY 75 FROM PALLET A00000841 RACK 3K-10-1 INTO PALLET  RACK 
+INFO - 2026-12-15 15:39:59 -->  ---------------------------------------------------------
+INFO - 2026-12-15 15:39:59 -->  > updating stock index
+INFO - 2026-12-15 15:39:59 -->  - stock index updated
+INFO - 2026-12-15 15:39:59 -->  > calculating destination stock data
+DEBUG - 2026-12-15 15:39:59 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = '' AND str_location = '') + 75, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = '' AND str_location = ''
+INFO - 2026-12-15 15:40:00 -->  - destination stock data updated
+INFO - 2026-12-15 15:40:00 -->  > calculating source stock data
+DEBUG - 2026-12-15 15:40:00 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000841' AND str_location = '3K-10-1') - 75, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AR05100000' AND lot_no = 'P19030181' AND pallet_code = 'A00000841' AND str_location = '3K-10-1'
+INFO - 2026-12-15 15:40:00 -->  - source stock data updated
+INFO - 2026-12-15 15:40:00 -->  > inserting stock movement history
+INFO - 2026-12-15 15:40:00 -->  - stock movement history saved
+DEBUG - 2026-12-15 15:40:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:40:06 -->  > parsing stock data table
+DEBUG - 2026-12-15 15:40:06 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%M1AR05100000%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2026-12-15 15:44:39 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%451%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:44:40 -->  > checking pallet code A00000451
+INFO - 2026-12-15 15:44:40 -->  - pallet code A00000451 valid
+INFO - 2026-12-15 15:44:40 -->  > checking pallet code A00000451
+INFO - 2026-12-15 15:44:40 -->  - pallet code A00000451 valid
+INFO - 2026-12-15 15:44:40 -->  > get rack list from pallet A00000451
+INFO - 2026-12-15 15:44:41 -->  > get rack list from pallet A00000451
+DEBUG - 2026-12-15 15:44:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:44:41 -->  > checking pallet code A00000451
+INFO - 2026-12-15 15:44:41 -->  - pallet code A00000451 valid
+INFO - 2026-12-15 15:44:41 -->  > get rack list from pallet A00000451
+INFO - 2026-12-15 15:44:41 -->  > get item from pallet A00000451
+DEBUG - 2026-12-15 15:44:42 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000451%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 15:44:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:44:50 -->  > saving splitting data
+DEBUG - 2026-12-15 15:44:50 --> ID1A
+DEBUG - 2026-12-15 15:44:50 --> [{"id":"1","plant":"ID1A","item_code":"M1AF04000338","item_desc":"F-49 END CLEAR VARNISH (DRUM)","lot_no":"1A2582501C","rack":"3F-16-1","pallet":"A00000451","qty_on_hand":"190","qty_allocated":"0","qty_available":"190"}]
+DEBUG - 2026-12-15 15:44:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:44:50 -->  ---------------------------------------------------------
+INFO - 2026-12-15 15:44:50 -->  >> MOVING STOCK ITEM M1AF04000338, LOT 1A2582501C, QTY 190 FROM PALLET A00000451 RACK 3F-16-1 INTO PALLET  RACK 
+INFO - 2026-12-15 15:44:50 -->  ---------------------------------------------------------
+INFO - 2026-12-15 15:44:50 -->  > updating stock index
+INFO - 2026-12-15 15:44:50 -->  - stock index updated
+INFO - 2026-12-15 15:44:50 -->  > calculating destination stock data
+DEBUG - 2026-12-15 15:44:50 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF04000338' AND lot_no = '1A2582501C' AND pallet_code = '' AND str_location = '') + 190, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AF04000338' AND lot_no = '1A2582501C' AND pallet_code = '' AND str_location = ''
+INFO - 2026-12-15 15:44:50 -->  - destination stock data updated
+INFO - 2026-12-15 15:44:50 -->  > calculating source stock data
+DEBUG - 2026-12-15 15:44:50 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF04000338' AND lot_no = '1A2582501C' AND pallet_code = 'A00000451' AND str_location = '3F-16-1') - 190, 
+            last_updated_by = 'mardhika' 
+            WHERE item_code = 'M1AF04000338' AND lot_no = '1A2582501C' AND pallet_code = 'A00000451' AND str_location = '3F-16-1'
+INFO - 2026-12-15 15:44:50 -->  - source stock data updated
+INFO - 2026-12-15 15:44:50 -->  > inserting stock movement history
+INFO - 2026-12-15 15:44:50 -->  - stock movement history saved
+DEBUG - 2026-12-15 15:44:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:45:42 -->  > parsing stock data table
+DEBUG - 2026-12-15 15:45:42 --> SELECT * FROM _stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2026-12-15 15:45:51 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%544%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:45:52 -->  > checking pallet code A00000544
+INFO - 2026-12-15 15:45:52 -->  - pallet code A00000544 valid
+INFO - 2026-12-15 15:45:52 -->  > checking pallet code A00000544
+INFO - 2026-12-15 15:45:52 -->  > get rack list from pallet A00000544
+INFO - 2026-12-15 15:45:52 -->  - pallet code A00000544 valid
+INFO - 2026-12-15 15:45:52 -->  > get rack list from pallet A00000544
+DEBUG - 2026-12-15 15:45:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:45:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:45:53 -->  > checking pallet code A00000544
+INFO - 2026-12-15 15:45:53 -->  - pallet code A00000544 valid
+INFO - 2026-12-15 15:45:53 -->  > get rack list from pallet A00000544
+INFO - 2026-12-15 15:45:53 -->  > get item from pallet A00000544
+DEBUG - 2026-12-15 15:45:54 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000544%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 15:45:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:46:03 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%441%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:46:05 -->  > checking pallet code 441
+INFO - 2026-12-15 15:46:05 -->  - pallet code 441 not found
+INFO - 2026-12-15 15:46:10 -->  > checking pallet code 441
+INFO - 2026-12-15 15:46:10 -->  - pallet code 441 not found
+DEBUG - 2026-12-15 15:46:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+INFO - 2026-12-15 15:46:54 -->  > checking pallet code A00000544
+INFO - 2026-12-15 15:46:54 -->  - pallet code A00000544 valid
+INFO - 2026-12-15 15:46:54 -->  > get rack list from pallet A00000544
+INFO - 2026-12-15 15:46:54 -->  > get item from pallet A00000544
+DEBUG - 2026-12-15 15:46:54 --> SELECT *
+FROM "_stock_detail_view"
+WHERE  whs_code  ILIKE '%%%%' ESCAPE '!' 
+AND  pallet_code  ILIKE '%a00000544%' ESCAPE '!' 
+AND "available_stock" > 0
+DEBUG - 2026-12-15 15:46:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:47:09 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%441%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:47:11 -->  > checking pallet code 441
+INFO - 2026-12-15 15:47:11 -->  - pallet code 441 not found
+DEBUG - 2026-12-15 15:48:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:48:58 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%441%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:48:58 -->  > checking pallet code 441
+INFO - 2026-12-15 15:48:58 -->  - pallet code 441 not found
+INFO - 2026-12-15 15:49:02 -->  > checking pallet code 441
+INFO - 2026-12-15 15:49:02 -->  - pallet code 441 not found
+DEBUG - 2026-12-15 15:49:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:49:21 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%454%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:49:22 -->  > checking pallet code 454
+INFO - 2026-12-15 15:49:22 -->  - pallet code 454 not found
+INFO - 2026-12-15 15:49:26 -->  > checking pallet code 454558
+INFO - 2026-12-15 15:49:26 -->  - pallet code 454558 not found
+DEBUG - 2026-12-15 15:49:27 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%454558%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:50:06 -->  > checking rack code 447
+INFO - 2026-12-15 15:50:06 -->  - rack code 447 not found
+DEBUG - 2026-12-15 15:51:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\DatabaseHandler' driver.
+DEBUG - 2026-12-15 15:51:29 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%44%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2026-12-15 15:51:30 -->  > checking pallet code A00000044
+INFO - 2026-12-15 15:51:30 -->  - pallet code A00000044 valid
+INFO - 2026-12-15 15:51:30 -->  > checking pallet code A00000044
+INFO - 2026-12-15 15:51:30 -->  - pallet code A00000044 valid
+INFO - 2026-12-15 15:51:32 -->  > checking rack code 545
+INFO - 2026-12-15 15:51:32 -->  - rack code 545 not found

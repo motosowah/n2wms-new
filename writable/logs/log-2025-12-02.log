@@ -1,0 +1,455 @@
+ERROR - 2025-12-02 14:20:32 --> ErrorException: pg_query(): Query failed: ERROR:  column &quot;id&quot; does not exist
+LINE 3: ORDER BY &quot;id&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;tb_user.gid&quot;. in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/BaseModel.php(679): CodeIgniter\Model->doFindAll(0, 0)
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/SbController.php(34): CodeIgniter\BaseModel->findAll()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\SbController->model_test()
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 {main}
+CRITICAL - 2025-12-02 14:20:33 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;id&quot; does not exist
+LINE 3: ORDER BY &quot;id&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;tb_user.gid&quot;.
+[Method: GET, Route: sb/model_test]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC', [], false)
+ 2 SYSTEMPATH/Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH/BaseModel.php(679): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH/Controllers/SbController.php(34): CodeIgniter\BaseModel->findAll()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\SbController->model_test()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 14:20:33 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;id&quot; does not exist
+LINE 3: ORDER BY &quot;id&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;tb_user.gid&quot;.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC', [], false)
+ 4 SYSTEMPATH/Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH/BaseModel.php(679): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH/Controllers/SbController.php(34): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\SbController->model_test()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 14:20:33 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column &quot;id&quot; does not exist
+LINE 3: ORDER BY &quot;id&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;tb_user.gid&quot;.
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column &quot;id&quot; does not exist
+LINE 3: ORDER BY &quot;id&quot; DESC
+                 ^
+HINT:  Perhaps you meant to reference the column &quot;tb_user.gid&quot;.', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "tb_user"
+ORDER BY "id" DESC', [], false)
+ 6 SYSTEMPATH/Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 7 SYSTEMPATH/BaseModel.php(679): CodeIgniter\Model->doFindAll(0, 0)
+ 8 APPPATH/Controllers/SbController.php(34): CodeIgniter\BaseModel->findAll()
+ 9 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\SbController->model_test()
+10 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+11 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 14:23:17 --> Error: Call to a member function get() on array
+[Method: GET, Route: sb/model_test]
+in APPPATH/Controllers/SbController.php on line 35.
+ 1 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\SbController->model_test()
+ 2 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 14:28:51 --> Error: Class "App\Controllers\UserModel" not found
+[Method: GET, Route: sb]
+in APPPATH/Controllers/SbController.php on line 16.
+ 1 SYSTEMPATH/CodeIgniter.php(903): App\Controllers\SbController->__construct()
+ 2 SYSTEMPATH/CodeIgniter.php(498): CodeIgniter\CodeIgniter->createController()
+ 3 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 14:29:08 --> ErrorException: Cannot use App\Models\Delivery as Delivery because the name is already in use
+[Method: GET, Route: sb]
+in APPPATH/Controllers/SbController.php on line 6.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2025-12-02 14:29:37 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "sb/list_user.php"
+[Method: GET, Route: sb/list_users]
+in SYSTEMPATH/Exceptions/FrameworkException.php on line 39.
+ 1 SYSTEMPATH/View/View.php(212): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('sb/list_user.php')
+ 2 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('sb/list_user', [], true)
+ 3 APPPATH/Controllers/SbController.php(60): view('sb/list_user', [...])
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\SbController->list_users()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 14:31:47 --> ErrorException: foreach() argument must be of type array|object, string given
+[Method: GET, Route: sb/list_users]
+in APPPATH/Views/sb/list_users.php on line 20.
+ 1 APPPATH/Views/sb/list_users.php(20): CodeIgniter\Debug\Exceptions->errorHandler(2, 'foreach() argument must be of type array|object, string given', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Views/sb/list_users.php', 20)
+ 2 SYSTEMPATH/View/View.php(224): include('/data/data/com.termux/files/home/htdocs/n2wms-new/app/Views/sb/list_users.php')
+ 3 SYSTEMPATH/View/View.php(227): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():221}()
+ 4 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('sb/list_users', [], true)
+ 5 APPPATH/Controllers/SbController.php(62): view('sb/list_users', [...])
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\SbController->list_users()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 14:32:47 --> ErrorException: Undefined array key "id"
+[Method: GET, Route: sb/list_users]
+in APPPATH/Views/sb/list_users.php on line 22.
+ 1 APPPATH/Views/sb/list_users.php(22): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "id"', '/data/data/com.termux/files/home/htdocs/n2wms-new/app/Views/sb/list_users.php', 22)
+ 2 SYSTEMPATH/View/View.php(224): include('/data/data/com.termux/files/home/htdocs/n2wms-new/app/Views/sb/list_users.php')
+ 3 SYSTEMPATH/View/View.php(227): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():221}()
+ 4 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('sb/list_users', [], true)
+ 5 APPPATH/Controllers/SbController.php(62): view('sb/list_users', [...])
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\SbController->list_users()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\SbController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2025-12-02 14:52:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 14:52:14 -->  >> get delivery sap stock data
+INFO - 2025-12-02 14:52:14 -->  >> get delivery generate DO list
+INFO - 2025-12-02 14:52:15 -->  >> get delivery balance do data
+INFO - 2025-12-02 14:52:15 -->  >> get delivery on process list
+INFO - 2025-12-02 14:52:15 -->  >> get delivery finished picking data
+INFO - 2025-12-02 14:52:16 -->  >> get delivery on process list
+DEBUG - 2025-12-02 14:52:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 14:52:46 -->  >> get delivery generate DO list
+INFO - 2025-12-02 14:52:46 -->  >> get delivery sap stock data
+INFO - 2025-12-02 14:52:46 -->  >> get delivery on process list
+INFO - 2025-12-02 14:52:47 -->  >> get delivery finished picking data
+INFO - 2025-12-02 14:52:47 -->  >> get delivery balance do data
+DEBUG - 2025-12-02 14:52:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 14:52:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 14:56:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 14:56:16 -->  >> get delivery generate DO list
+INFO - 2025-12-02 14:56:16 -->  >> get delivery sap stock data
+INFO - 2025-12-02 14:56:16 -->  >> get delivery balance do data
+INFO - 2025-12-02 14:56:16 -->  >> get delivery on process list
+INFO - 2025-12-02 14:56:17 -->  >> get delivery finished picking data
+INFO - 2025-12-02 14:56:21 -->  >> get delivery generate DO list
+INFO - 2025-12-02 14:56:22 -->  >> get delivery on process list
+DEBUG - 2025-12-02 14:56:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 14:56:34 -->  >> get delivery generate DO list
+INFO - 2025-12-02 14:56:34 -->  >> get delivery sap stock data
+INFO - 2025-12-02 14:56:34 -->  >> get delivery on process list
+INFO - 2025-12-02 14:56:34 -->  >> get delivery finished picking data
+INFO - 2025-12-02 14:56:35 -->  >> get delivery balance do data
+DEBUG - 2025-12-02 14:56:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 14:56:41 -->  >> get delivery sap stock data
+INFO - 2025-12-02 14:56:41 -->  >> get delivery generate DO list
+INFO - 2025-12-02 14:56:41 -->  >> get delivery on process list
+INFO - 2025-12-02 14:56:41 -->  >> get delivery finished picking data
+INFO - 2025-12-02 14:56:42 -->  >> get delivery balance do data
+INFO - 2025-12-02 14:56:47 -->  >> get delivery on process list
+INFO - 2025-12-02 14:56:49 -->  >> get delivery finished picking data
+INFO - 2025-12-02 14:57:09 -->  > parsing stock data table
+DEBUG - 2025-12-02 14:57:09 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%1a25%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2025-12-02 14:57:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 14:57:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:26:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:26:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:26:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:28:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:28:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:28:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:28:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:28:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:29:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:29:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:29:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:29:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2025-12-02 15:29:46 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "mobile/staging_view.php"
+[Method: GET, Route: mobile/staging]
+in SYSTEMPATH/Exceptions/FrameworkException.php on line 39.
+ 1 SYSTEMPATH/View/View.php(212): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('mobile/staging_view.php')
+ 2 SYSTEMPATH/Common.php(1173): CodeIgniter\View\View->render('mobile/staging_view', [], true)
+ 3 APPPATH/Controllers/MobileController.php(58): view('mobile/staging_view', [...])
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\MobileController->staging()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\MobileController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2025-12-02 15:29:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:30:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:30:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:30:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:31:54 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%12%' ORDER BY pallet_code ASC LIMIT 10
+DEBUG - 2025-12-02 15:31:59 --> SELECT * FROM _rack_master_view WHERE rack_code ILIKE '%3%' ORDER BY rack_code ASC LIMIT 10
+DEBUG - 2025-12-02 15:49:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:49:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:49:59 --> 0
+DEBUG - 2025-12-02 15:49:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:49:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:53:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:53:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:54:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:54:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:54:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:54:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:54:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:54:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:54:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:55:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:55:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:55:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:55:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:55:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:55:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:56:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 15:56:10 -->  > checking pallet code A00000467
+DEBUG - 2025-12-02 15:56:10 --> 1
+DEBUG - 2025-12-02 15:56:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 15:56:10 -->  > checking rack code TEMP_REC
+DEBUG - 2025-12-02 15:56:10 --> 1
+INFO - 2025-12-02 15:56:11 -->  > saving palletizing data from mobile device
+DEBUG - 2025-12-02 15:56:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:56:11 --> Array
+(
+    [transaction] => production receipt
+    [doc_no] => NO_DOC
+    [pallet] => A00000467
+    [rack] => TEMP_REC
+    [items_list] => Array
+        (
+            [0] => Array
+                (
+                    [item_code] => M1AF02109043
+                    [lot_no] => 1A2591915G
+                    [total_qty] => 360
+                )
+
+        )
+
+)
+
+DEBUG - 2025-12-02 15:56:11 --> lot_no: '1A2591915G'
+INFO - 2025-12-02 15:56:11 -->  > inserting stock data
+DEBUG - 2025-12-02 15:56:11 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AF02109043', '1A2591915G', 'A00000467', 'TEMP_REC', 0, 0, 'dika') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-12-02 15:56:11 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-12-02 15:56:11 -->  > calculating stock data qty
+DEBUG - 2025-12-02 15:56:11 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF02109043' AND lot_no = '1A2591915G' AND pallet_code = 'A00000467' AND str_location = 'TEMP_REC') + 360, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AF02109043' AND lot_no = '1A2591915G' AND pallet_code = 'A00000467' AND str_location = 'TEMP_REC') + 0,
+            last_updated_by = 'dika' 
+            WHERE item_code = 'M1AF02109043' AND lot_no = '1A2591915G' AND pallet_code = 'A00000467' AND str_location = 'TEMP_REC'
+INFO - 2025-12-02 15:56:11 -->  > stock data updated
+INFO - 2025-12-02 15:56:11 -->  > insert palletizing data history
+DEBUG - 2025-12-02 15:56:11 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('production receipt', 'NO_DOC', 'A00000467', 'TEMP_REC', 'M1AF02109043', '1A2591915G', 360, 'dika')
+INFO - 2025-12-02 15:56:11 -->  > palletizing history saved
+DEBUG - 2025-12-02 15:56:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 15:56:11 -->  > clearing temporary palletizing item for username dika
+INFO - 2025-12-02 15:56:11 --> 1 rows updated
+DEBUG - 2025-12-02 15:56:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 15:56:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 16:08:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 16:09:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 16:09:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 16:09:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 16:09:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 16:09:41 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%1234%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2025-12-02 16:10:03 -->  > saving palletizing data
+DEBUG - 2025-12-02 16:10:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-12-02 16:10:03 --> Array
+(
+    [plant] => ID1A
+    [transaction] => production receipt
+    [doc_no] => NO_DOC
+    [pallet] => ID1A
+    [rack] => TEMP_REC
+    [item_code] => M1AF02219017
+    [item_desc] => MULTISTAR SW CM254 P123C MASAKO ORANGE P
+    [lot_no] => 1A2592429G
+    [qty] => 540
+    [username] => system
+)
+
+INFO - 2025-12-02 16:10:03 -->  > inserting stock data
+DEBUG - 2025-12-02 16:10:03 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AF02219017', '1A2592429G', 'A00001234', 'TEMP_REC', 0, 0, 'system') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-12-02 16:10:03 -->  > stock index updated 
+/data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php [98]
+INFO - 2025-12-02 16:10:03 -->  > calculating stock data qty
+DEBUG - 2025-12-02 16:10:03 --> UPDATE dsinv002t 
+            SET inv_on_hand = (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AF02219017' AND lot_no = '1A2592429G' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC') + 540, 
+            inv_allocated = (SELECT inv_allocated FROM dsinv002t WHERE item_code = 'M1AF02219017' AND lot_no = '1A2592429G' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC') + 0,
+            last_updated_by = 'system' 
+            WHERE item_code = 'M1AF02219017' AND lot_no = '1A2592429G' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC'
+INFO - 2025-12-02 16:10:03 -->  > stock data updated
+INFO - 2025-12-02 16:10:03 -->  > insert palletizing data history
+DEBUG - 2025-12-02 16:10:03 --> INSERT INTO mobt100t(trans_type, doc_number, pallet_no, storage_location, item_code, lot_no, quantity, created_by) VALUES('production receipt', 'NO_DOC', 'A00001234', 'TEMP_REC', 'M1AF02219017', '1A2592429G', 540, 'system')
+INFO - 2025-12-02 16:10:03 -->  > palletizing history saved
+DEBUG - 2025-12-02 16:10:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 16:10:08 -->  > parsing stock data table
+INFO - 2025-12-02 16:10:13 -->  > parsing stock data table
+DEBUG - 2025-12-02 16:10:13 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%masako%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc
+DEBUG - 2025-12-02 16:10:27 --> SELECT * FROM _pallet_master_view WHERE plant = 'ID1A' AND pallet_code ILIKE '%1234%' ORDER BY pallet_code ASC LIMIT 10
+INFO - 2025-12-02 16:10:29 -->  > checking pallet code A00001234
+INFO - 2025-12-02 16:10:29 -->  - pallet code A00001234 valid
+INFO - 2025-12-02 16:10:29 -->  > get item from pallet A00001234
+DEBUG - 2025-12-02 16:10:30 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE '%%' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%A00001234%' ORDER BY item_desc
+INFO - 2025-12-02 16:10:30 -->  > checking pallet code A00001234
+INFO - 2025-12-02 16:10:30 -->  - pallet code A00001234 valid
+INFO - 2025-12-02 16:10:30 -->  > get item from pallet A00001234
+DEBUG - 2025-12-02 16:10:31 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE '%%' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%A00001234%' ORDER BY item_desc
+DEBUG - 2025-12-02 16:10:37 --> SELECT * FROM _rack_master_view WHERE rack_code ILIKE '%3%' ORDER BY rack_code ASC LIMIT 10
+DEBUG - 2025-12-02 16:10:38 --> SELECT * FROM _rack_master_view WHERE rack_code ILIKE '%3F%' ORDER BY rack_code ASC LIMIT 10
+DEBUG - 2025-12-02 16:10:39 --> SELECT * FROM _rack_master_view WHERE rack_code ILIKE '%3F-%' ORDER BY rack_code ASC LIMIT 10
+DEBUG - 2025-12-02 16:10:41 --> SELECT * FROM _rack_master_view WHERE rack_code ILIKE '%3F-5%' ORDER BY rack_code ASC LIMIT 10
+DEBUG - 2025-12-02 16:10:41 --> SELECT * FROM _rack_master_view WHERE rack_code ILIKE '%3F-5-%' ORDER BY rack_code ASC LIMIT 10
+DEBUG - 2025-12-02 16:10:44 --> SELECT * FROM _rack_master_view WHERE rack_code ILIKE '%3F-5-2%' ORDER BY rack_code ASC LIMIT 10
+INFO - 2025-12-02 16:10:50 -->  > checking rack code 3F-5-2
+INFO - 2025-12-02 16:10:50 -->  > saving staging data
+INFO - 2025-12-02 16:10:50 -->  - rack code 3F-5-2 valid
+DEBUG - 2025-12-02 16:10:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-12-02 16:10:50 -->  > checking destination rack code 3F-5-2
+INFO - 2025-12-02 16:10:50 -->  > get list of items inside pallet source A00001234
+DEBUG - 2025-12-02 16:10:50 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE '%%' AND item_code ILIKE '%%' AND item_desc ILIKE '%%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%A00001234%' ORDER BY item_desc
+INFO - 2025-12-02 16:10:50 -->  > moving stock data
+INFO - 2025-12-02 16:10:50 -->  > updating stock index
+DEBUG - 2025-12-02 16:10:50 --> INSERT INTO dsinv002t (item_code, lot_no, pallet_code, str_location, inv_on_hand, inv_allocated, created_by) VALUES ('M1AR03000041', '12345', 'A00001234', '3F-5-2', 0, 0, 'system') ON CONFLICT (item_code, lot_no, pallet_code, str_location) DO NOTHING
+INFO - 2025-12-02 16:10:50 -->  - stock index updated
+INFO - 2025-12-02 16:10:50 -->  > calculating destination stock data
+DEBUG - 2025-12-02 16:10:50 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR03000041' AND lot_no = '12345' AND pallet_code = 'A00001234' AND str_location = '3F-5-2') + 100, 
+            last_updated_by = 'system' 
+            WHERE item_code = 'M1AR03000041' AND lot_no = '12345' AND pallet_code = 'A00001234' AND str_location = '3F-5-2'
+INFO - 2025-12-02 16:10:50 -->  - destination stock data updated
+INFO - 2025-12-02 16:10:50 -->  > calculating source stock data
+DEBUG - 2025-12-02 16:10:50 --> UPDATE dsinv002t SET 
+            inv_on_hand = 
+            (SELECT inv_on_hand FROM dsinv002t WHERE item_code = 'M1AR03000041' AND lot_no = '12345' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC') - 100, 
+            last_updated_by = 'system' 
+            WHERE item_code = 'M1AR03000041' AND lot_no = '12345' AND pallet_code = 'A00001234' AND str_location = 'TEMP_REC'
+INFO - 2025-12-02 16:10:50 -->  - source stock data updated
+INFO - 2025-12-02 16:10:50 -->  > inserting stock movement history
+ERROR - 2025-12-02 16:10:50 --> ErrorException: pg_query(): Query failed: ERROR:  Stock not enought
+CONTEXT:  PL/pgSQL function fc_mobt200t_tg() line 21 at RAISE in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'INSERT INTO mob...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO mob...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO mob...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/StockModel.php(180): CodeIgniter\Database\BaseConnection->query('INSERT INTO mob...')
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/StagingController.php(70): App\Models\StockModel->move_stock('A00001234', 'A00001234', 'TEMP_REC', '3F-5-2', 'M1AR03000041', '12345', '100', 'system')
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\StagingController->save()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\StagingController))
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2025-12-02 16:10:50 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  Stock not enought
+CONTEXT:  PL/pgSQL function fc_mobt200t_tg() line 21 at RAISE
+[Method: GET, Route: staging/save]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 APPPATH/Models/StockModel.php(180): CodeIgniter\Database\BaseConnection->query('INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 2 APPPATH/Controllers/StagingController.php(70): App\Models\StockModel->move_stock('A00001234', 'A00001234', 'TEMP_REC', '3F-5-2', 'M1AR03000041', '12345', '100', 'system')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\StagingController->save()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\StagingController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 16:10:50 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  Stock not enought
+CONTEXT:  PL/pgSQL function fc_mobt200t_tg() line 21 at RAISE
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 3 APPPATH/Models/StockModel.php(180): CodeIgniter\Database\BaseConnection->query('INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 4 APPPATH/Controllers/StagingController.php(70): App\Models\StockModel->move_stock('A00001234', 'A00001234', 'TEMP_REC', '3F-5-2', 'M1AR03000041', '12345', '100', 'system')
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\StagingController->save()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\StagingController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-12-02 16:10:50 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  Stock not enought
+CONTEXT:  PL/pgSQL function fc_mobt200t_tg() line 21 at RAISE
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  Stock not enought
+CONTEXT:  PL/pgSQL function fc_mobt200t_tg() line 21 at RAISE', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 5 APPPATH/Models/StockModel.php(180): CodeIgniter\Database\BaseConnection->query('INSERT INTO mobt200t 
+        (trans_type, pallet_source, pallet_desti, location_source, location_desti, item_code, lot_no, quantity, created_by) VALUES
+        (\'rack_to_rack\', \'A00001234\', \'A00001234\', \'TEMP_REC\', \'3F-5-2\', \'M1AR03000041\', \'12345\', 100, \'system\')')
+ 6 APPPATH/Controllers/StagingController.php(70): App\Models\StockModel->move_stock('A00001234', 'A00001234', 'TEMP_REC', '3F-5-2', 'M1AR03000041', '12345', '100', 'system')
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\StagingController->save()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\StagingController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2025-12-02 16:10:54 -->  > parsing stock data table
+DEBUG - 2025-12-02 16:10:55 --> SELECT * FROM stock_detail_view WHERE whs_code ILIKE 'ID1A' AND item_code ILIKE '%%' AND item_desc ILIKE '%masako%' AND lot_no ILIKE '%%' AND str_location ILIKE '%%' AND pallet_code ILIKE '%%' ORDER BY item_desc

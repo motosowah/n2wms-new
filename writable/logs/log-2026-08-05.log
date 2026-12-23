@@ -1,0 +1,62 @@
+DEBUG - 2026-08-05 09:12:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 09:12:37 -->  > parsing palletizing data table
+INFO - 2026-08-05 09:12:44 -->  > parsing palletizing data table
+DEBUG - 2026-08-05 09:13:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-05 09:13:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-05 09:13:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-05 09:13:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-05 09:13:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 09:13:24 -->  > parsing palletizing data table
+INFO - 2026-08-05 09:13:39 -->  > parsing palletizing data table
+INFO - 2026-08-05 10:25:37 -->  > parsing palletizing data table
+DEBUG - 2026-08-05 10:50:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 10:50:14 -->  > parsing palletizing data table
+DEBUG - 2026-08-05 10:52:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 10:52:13 -->  > parsing palletizing data table
+DEBUG - 2026-08-05 10:52:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 10:52:20 -->  > parsing palletizing data table
+DEBUG - 2026-08-05 10:53:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-05 10:54:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 13:51:38 -->  > parsing movement data table
+DEBUG - 2026-08-05 13:55:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 13:55:38 -->  > parsing movement data table
+INFO - 2026-08-05 13:55:55 -->  > parsing movement data table
+DEBUG - 2026-08-05 13:57:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-05 13:58:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 13:58:31 -->  > parsing movement data table
+CRITICAL - 2026-08-05 13:58:31 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 80
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(128): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', null, '', '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-05 16:19:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-05 16:19:53 -->  > parsing movement data table
+CRITICAL - 2026-08-05 16:19:53 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 80
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(128): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', null, null, '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-05 16:20:01 -->  > parsing movement data table
+CRITICAL - 2026-08-05 16:20:01 --> TypeError: CodeIgniter\Database\BaseBuilder::like(): Argument #2 ($match) must be of type string, null given, called in /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php on line 80
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseBuilder.php on line 1008.
+ 1 APPPATH/Models/ReportModel.php(80): CodeIgniter\Database\BaseBuilder->like('rack', null, 'both', null, true)
+ 2 APPPATH/Controllers/ReportController.php(128): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', null, null, '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

@@ -1,0 +1,2167 @@
+DEBUG - 2026-08-13 08:17:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 08:17:49 -->  > parsing palletizing data table
+DEBUG - 2026-08-13 08:17:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-13 08:18:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 08:18:02 -->  > parsing palletizing data table
+DEBUG - 2026-08-13 08:52:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-13 08:52:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-13 08:52:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-13 08:52:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-13 08:56:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-13 09:23:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-08-13 09:23:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 09:23:32 -->  > parsing palletizing data table
+INFO - 2026-08-13 09:23:38 -->  > parsing palletizing data table
+DEBUG - 2026-08-13 19:14:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:14:01 -->  > parsing palletizing data table
+ERROR - 2026-08-13 19:14:01 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 19:14:01 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:14:01 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:14:01 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 19:16:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:16:50 -->  > parsing palletizing data table
+DEBUG - 2026-08-13 19:17:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:17:08 -->  >> get delivery on process list
+INFO - 2026-08-13 19:17:08 -->  >> get delivery generate DO list
+INFO - 2026-08-13 19:17:08 -->  >> get delivery sap stock data
+ERROR - 2026-08-13 19:17:08 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _...')
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-08-13 19:17:08 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+[Method: GET, Route: delivery/get_generate]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 2 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:08 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 3 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 4 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:08 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 5 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 6 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ERROR - 2026-08-13 19:17:08 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_on_process_view&quot; does not exist
+LINE 1: ..., 'YYYY-MM-DD HH24:MI:SS') AS f_created_date FROM _delivery_...
+                                                             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT id_t, pl...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT id_t, pl...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT id_t, pl...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/DeliveryModel.php(110): CodeIgniter\Database\BaseConnection->query('SELECT id_t, pl...')
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/DeliveryController.php(195): App\Models\DeliveryModel->get_on_process()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\DeliveryController->get_on_process()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-08-13 19:17:08 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_on_process_view&quot; does not exist
+LINE 1: ..., 'YYYY-MM-DD HH24:MI:SS') AS f_created_date FROM _delivery_...
+                                                             ^
+[Method: GET, Route: delivery/get_on_process]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 APPPATH/Models/DeliveryModel.php(110): CodeIgniter\Database\BaseConnection->query('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 2 APPPATH/Controllers/DeliveryController.php(195): App\Models\DeliveryModel->get_on_process()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_on_process()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:08 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_on_process_view&quot; does not exist
+LINE 1: ..., 'YYYY-MM-DD HH24:MI:SS') AS f_created_date FROM _delivery_...
+                                                             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 3 APPPATH/Models/DeliveryModel.php(110): CodeIgniter\Database\BaseConnection->query('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 4 APPPATH/Controllers/DeliveryController.php(195): App\Models\DeliveryModel->get_on_process()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_on_process()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:08 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_on_process_view&quot; does not exist
+LINE 1: ..., 'YYYY-MM-DD HH24:MI:SS') AS f_created_date FROM _delivery_...
+                                                             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_delivery_on_process_view&quot; does not exist
+LINE 1: ..., \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_...
+                                                             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 5 APPPATH/Models/DeliveryModel.php(110): CodeIgniter\Database\BaseConnection->query('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, lot_no, storage_location, pallet_no, quantity, created_by, TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date FROM _delivery_on_process_view;')
+ 6 APPPATH/Controllers/DeliveryController.php(195): App\Models\DeliveryModel->get_on_process()
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_on_process()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-13 19:17:08 -->  >> get delivery finished picking data
+ERROR - 2026-08-13 19:17:08 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_finished_view&quot; does not exist
+LINE 4:         FROM _delivery_finished_view 
+                     ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT id_t, pl...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT id_t, pl...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT id_t, pl...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/DeliveryModel.php(125): CodeIgniter\Database\BaseConnection->query('SELECT id_t, pl...', Array)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/DeliveryController.php(258): App\Models\DeliveryModel->get_finished('2026-08-01', '2026-12-31', '')
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\DeliveryController->get_finished()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-08-13 19:17:08 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_finished_view&quot; does not exist
+LINE 4:         FROM _delivery_finished_view 
+                     ^
+[Method: GET, Route: delivery/get_finished]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 APPPATH/Models/DeliveryModel.php(125): CodeIgniter\Database\BaseConnection->query('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC', [])
+ 2 APPPATH/Controllers/DeliveryController.php(258): App\Models\DeliveryModel->get_finished('2026-08-01', '2026-12-31', '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_finished()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:08 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_finished_view&quot; does not exist
+LINE 4:         FROM _delivery_finished_view 
+                     ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC')
+ 3 APPPATH/Models/DeliveryModel.php(125): CodeIgniter\Database\BaseConnection->query('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC', [])
+ 4 APPPATH/Controllers/DeliveryController.php(258): App\Models\DeliveryModel->get_finished('2026-08-01', '2026-12-31', '')
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_finished()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:08 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_finished_view&quot; does not exist
+LINE 4:         FROM _delivery_finished_view 
+                     ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_delivery_finished_view&quot; does not exist
+LINE 4:         FROM _delivery_finished_view 
+                     ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC')
+ 5 APPPATH/Models/DeliveryModel.php(125): CodeIgniter\Database\BaseConnection->query('SELECT id_t, plant, doc_number, do_date, customer, item_code, item_desc, 
+        lot_no, rack, pallet, qty, created_by, 
+        TO_CHAR(created_date, \'YYYY-MM-DD HH24:MI:SS\') AS f_created_date 
+        FROM _delivery_finished_view 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\'
+        ORDER BY id_t DESC', [])
+ 6 APPPATH/Controllers/DeliveryController.php(258): App\Models\DeliveryModel->get_finished('2026-08-01', '2026-12-31', '')
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_finished()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-13 19:17:11 -->  >> get delivery balance do data
+ERROR - 2026-08-13 19:17:11 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_balance_view3&quot; does not exist
+LINE 1: SELECT * FROM _delivery_balance_view3 
+                      ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/DeliveryModel.php(160): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _...')
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/DeliveryController.php(321): App\Models\DeliveryModel->get_balance('2026-08-01', '2026-12-31', '', '')
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\DeliveryController->get_balance()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-08-13 19:17:11 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_balance_view3&quot; does not exist
+LINE 1: SELECT * FROM _delivery_balance_view3 
+                      ^
+[Method: GET, Route: delivery/get_balance]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 APPPATH/Models/DeliveryModel.php(160): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 2 APPPATH/Controllers/DeliveryController.php(321): App\Models\DeliveryModel->get_balance('2026-08-01', '2026-12-31', '', '')
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_balance()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:11 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_balance_view3&quot; does not exist
+LINE 1: SELECT * FROM _delivery_balance_view3 
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 3 APPPATH/Models/DeliveryModel.php(160): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 4 APPPATH/Controllers/DeliveryController.php(321): App\Models\DeliveryModel->get_balance('2026-08-01', '2026-12-31', '', '')
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_balance()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:11 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_balance_view3&quot; does not exist
+LINE 1: SELECT * FROM _delivery_balance_view3 
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_delivery_balance_view3&quot; does not exist
+LINE 1: SELECT * FROM _delivery_balance_view3 
+                      ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 5 APPPATH/Models/DeliveryModel.php(160): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_balance_view3 
+        WHERE DATE(do_date) BETWEEN \'2026-08-01\' AND \'2026-12-31\' 
+        AND plant = \'\' AND do_no LIKE \'%%\'
+        ORDER BY do_date DESC')
+ 6 APPPATH/Controllers/DeliveryController.php(321): App\Models\DeliveryModel->get_balance('2026-08-01', '2026-12-31', '', '')
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_balance()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-13 19:17:19 -->  >> get delivery sap stock data
+INFO - 2026-08-13 19:17:35 -->  >> get delivery generate DO list
+ERROR - 2026-08-13 19:17:35 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _...')
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-08-13 19:17:35 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+[Method: GET, Route: delivery/get_generate]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 2 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:35 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 3 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 4 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:35 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 5 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 6 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-13 19:17:55 -->  >> get delivery generate DO list
+ERROR - 2026-08-13 19:17:55 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _...')
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 {main}
+CRITICAL - 2026-08-13 19:17:55 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+[Method: GET, Route: delivery/get_generate]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 2 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 3 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 4 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 5 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 7 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 8 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 3 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 4 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 5 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 6 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 7 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:17:55 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_delivery_generate_balance_view&quot; does not exist
+LINE 1: SELECT * FROM _delivery_generate_balance_view WHERE NOT outs...
+                      ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 5 APPPATH/Models/DeliveryModel.php(97): CodeIgniter\Database\BaseConnection->query('SELECT * FROM _delivery_generate_balance_view WHERE NOT outstanding_stock = 0 ORDER BY do_date DESC LIMIT 100')
+ 6 APPPATH/Controllers/DeliveryController.php(154): App\Models\DeliveryModel->get_generate()
+ 7 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\DeliveryController->get_generate()
+ 8 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DeliveryController))
+ 9 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+INFO - 2026-08-13 19:18:19 -->  >> get delivery sap stock data
+DEBUG - 2026-08-13 19:23:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:23:12 -->  > parsing palletizing data table
+ERROR - 2026-08-13 19:23:12 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 19:23:12 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:23:12 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:23:12 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 19:30:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:30:40 -->  > parsing palletizing data table
+ERROR - 2026-08-13 19:30:40 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 19:30:40 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+[Method: GET, Route: report/get_palletizing_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:30:40 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:30:40 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_palletizing_view&quot; does not exist
+LINE 2: FROM &quot;_palletizing_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_palletizing_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack  ILIKE :rack: ESCAPE \'!\' 
+AND  pallet  ILIKE :pallet: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(64): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(105): App\Models\ReportModel->get_palletizing_data('2026-08-01', '2026-12-31', '', '', '', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_palletizing_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 19:38:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:38:16 -->  > parsing movement data table
+ERROR - 2026-08-13 19:38:16 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_movement_view&quot; does not exist
+LINE 2: FROM &quot;_movement_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(154): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 19:38:16 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_movement_view&quot; does not exist
+LINE 2: FROM &quot;_movement_view&quot;
+             ^
+[Method: GET, Route: report/get_movement_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack_source  ILIKE :rack_source: ESCAPE \'!\' 
+AND  rack_dest  ILIKE :rack_dest: ESCAPE \'!\' 
+AND  pallet_source  ILIKE :pallet_source: ESCAPE \'!\' 
+AND  pallet_dest  ILIKE :pallet_dest: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(154): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:38:16 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_movement_view&quot; does not exist
+LINE 2: FROM &quot;_movement_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack_source  ILIKE :rack_source: ESCAPE \'!\' 
+AND  rack_dest  ILIKE :rack_dest: ESCAPE \'!\' 
+AND  pallet_source  ILIKE :pallet_source: ESCAPE \'!\' 
+AND  pallet_dest  ILIKE :pallet_dest: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(154): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:38:16 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_movement_view&quot; does not exist
+LINE 2: FROM &quot;_movement_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_movement_view&quot; does not exist
+LINE 2: FROM &quot;_movement_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  rack_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_source  ILIKE \'%%\' ESCAPE \'!\' 
+AND  pallet_dest  ILIKE \'%%\' ESCAPE \'!\' 
+AND  username  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_movement_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+AND  rack_source  ILIKE :rack_source: ESCAPE \'!\' 
+AND  rack_dest  ILIKE :rack_dest: ESCAPE \'!\' 
+AND  pallet_source  ILIKE :pallet_source: ESCAPE \'!\' 
+AND  pallet_dest  ILIKE :pallet_dest: ESCAPE \'!\' 
+AND  username  ILIKE :username: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(88): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(154): App\Models\ReportModel->get_movement_data('2026-08-01', '2026-12-31', '', '', '', '', '', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_movement_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 19:51:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:51:10 -->  > parsing outbound report data table
+ERROR - 2026-08-13 19:51:10 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 19:51:10 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:51:10 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:51:10 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 19:57:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:57:04 -->  > parsing outbound report data table
+ERROR - 2026-08-13 19:57:05 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 19:57:05 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:57:05 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:57:05 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 19:57:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 19:57:29 -->  > parsing outbound report data table
+ERROR - 2026-08-13 19:57:29 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 19:57:29 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:57:29 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 19:57:29 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 20:02:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 20:02:02 -->  > parsing outbound report data table
+ERROR - 2026-08-13 20:02:02 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 20:02:02 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:02:02 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:02:02 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 20:02:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 20:02:57 -->  > parsing outbound report data table
+ERROR - 2026-08-13 20:02:57 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 20:02:57 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:02:57 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:02:57 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 20:13:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 20:13:12 -->  > parsing outbound report data table
+ERROR - 2026-08-13 20:13:12 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 20:13:12 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:13:12 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:13:12 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 20:15:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 20:15:55 -->  > parsing outbound report data table
+ERROR - 2026-08-13 20:15:55 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 20:15:55 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:15:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:15:55 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 20:16:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2026-08-13 20:16:02 -->  > parsing outbound report data table
+ERROR - 2026-08-13 20:16:02 --> ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^ in /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php:206
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Que...', '/data/data/com....', 206)
+#1 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *\nFROM "...')
+#2 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *\nFROM "...')
+#3 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM "...')
+#4 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM "...', Array, false)
+#5 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+#6 /data/data/com.termux/files/home/htdocs/n2wms-new/app/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+#7 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+#8 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+#9 /data/data/com.termux/files/home/htdocs/n2wms-new/system/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(334): CodeIgniter\CodeIgniter->run()
+#11 /data/data/com.termux/files/home/htdocs/n2wms-new/system/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /data/data/com.termux/files/home/htdocs/n2wms-new/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 {main}
+CRITICAL - 2026-08-13 20:16:02 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+[Method: GET, Route: report/get_outbound_report]
+in SYSTEMPATH/Database/BaseConnection.php on line 692.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 2 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 3 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 4 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 5 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 6 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:16:02 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 211.
+ 1 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 2 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 4 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 5 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 6 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 7 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+ 8 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-08-13 20:16:02 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^
+in SYSTEMPATH/Database/Postgre/Connection.php on line 206.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  relation &quot;_outbound_total_view&quot; does not exist
+LINE 2: FROM &quot;_outbound_total_view&quot;
+             ^', '/data/data/com.termux/files/home/htdocs/n2wms-new/system/Database/Postgre/Connection.php', 206)
+ 2 SYSTEMPATH/Database/Postgre/Connection.php(206): pg_query(Object(PgSql\Connection), 'SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 3 SYSTEMPATH/Database/BaseConnection.php(738): CodeIgniter\Database\Postgre\Connection->execute('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 4 SYSTEMPATH/Database/BaseConnection.php(652): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= \'2026-08-01\'
+AND "created_date" <= \'2026-12-31\'
+AND  item_code  ILIKE \'%%\' ESCAPE \'!\' 
+AND  item_desc  ILIKE \'%%\' ESCAPE \'!\' 
+AND  lot_no  ILIKE \'%%\' ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000')
+ 5 SYSTEMPATH/Database/BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM "_outbound_total_view"
+WHERE "created_date" >= :created_date:
+AND "created_date" <= :created_date.1:
+AND  item_code  ILIKE :item_code: ESCAPE \'!\' 
+AND  item_desc  ILIKE :item_desc: ESCAPE \'!\' 
+AND  lot_no  ILIKE :lot_no: ESCAPE \'!\' 
+ORDER BY "id" DESC
+ LIMIT 3000', [...], false)
+ 6 APPPATH/Models/ReportModel.php(107): CodeIgniter\Database\BaseBuilder->get()
+ 7 APPPATH/Controllers/ReportController.php(201): App\Models\ReportModel->get_outbound_report('2026-08-01', '2026-12-31', '', '', '')
+ 8 SYSTEMPATH/CodeIgniter.php(933): App\Controllers\ReportController->get_outbound_report()
+ 9 SYSTEMPATH/CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\ReportController))
+10 SYSTEMPATH/CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH/Boot.php(334): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH/Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-08-13 20:16:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

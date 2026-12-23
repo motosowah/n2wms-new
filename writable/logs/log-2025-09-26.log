@@ -1,0 +1,14 @@
+DEBUG - 2025-09-26 10:49:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-26 10:49:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-26 11:44:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-26 11:44:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-26 11:50:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-26 11:50:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2025-09-26 11:50:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-09-26 11:50:40 -->  >> get delivery generate DO list
+INFO - 2025-09-26 11:50:40 -->  >> get delivery on process list
+INFO - 2025-09-26 11:50:40 -->  >> get delivery sap stock data
+INFO - 2025-09-26 11:50:41 -->  >> get delivery finished picking data
+INFO - 2025-09-26 11:50:41 -->  >> get delivery balance do data
+INFO - 2025-09-26 11:50:44 -->  >> get delivery sap stock data
+INFO - 2025-09-26 11:50:53 -->  >> get delivery sap stock data
