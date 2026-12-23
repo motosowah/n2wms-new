@@ -27,14 +27,13 @@ class MasterDataController extends BaseController
         // echo $item_code;
         $model = new \App\Models\MasterDataModel();
         $result = $model->get_item_descr($item_code);
-        // print_r($result);
         
-        // echo $item_desc;
-        $response['status'] = "ok";
         if($result){
             $item_desc = $result['item_desc'];
+            $response['status'] = "ok";
             $response['item_desc'] = $item_desc;
         }else{
+            $response['status'] = "error";
             $response['item_desc'] = "";
         }
         

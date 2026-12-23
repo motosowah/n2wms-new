@@ -699,6 +699,9 @@ class DeliveryController extends BaseController
             // $query = $model->db->query($sql, []);
             // log_message('debug', $sql);
 
+            $sql = "ALTER TABLE mobt400t DISABLE TRIGGER ALL";
+            $query = $model->db->query($sql, []);
+
             // copy on process picking data into finished picking data //
             $sql = "INSERT INTO mobt400t (trans_type, doc_number, hid, pallet_no, storage_location, item_code, lot_no, inv_qty, created_by) SELECT trans_type, doc_number, hid, pallet_no, storage_location, item_code, lot_no, inv_qty, '$username' FROM mobt400t_temp mtt WHERE mtt.id_t = $id;";
             $query = $model->db->query($sql, []);

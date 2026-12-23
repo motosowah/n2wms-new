@@ -12,26 +12,41 @@ class Auth extends BaseController
 
     public function doLogin()
     {
+        // init sessions //
         $session = session();
-        $model = new UserModel();
-
+        
+        // get submitted user password //
         $username = $this->request->getPost('username');
         $password = $this->request->getPost('password');
+        $model = new UserModel();
+        $user_model = $model->get_user_cred($username);
 
-        $user = $model->where('username', $username)->first();
+        // $user = $model->where('username', $username)->first();
+        // $user_model = $model->where('username', $username);
+        // log_message('debug', print_r($user, TRUE));
+        // log_message('debug', count($user));
 
-        if ($user && password_verify($password, $user['password'])) {
-            // Login success
-            $session->set([
-                // 'user_id' => $user['id'],
-                'username' => $user['username'],
-                'isLoggedIn' => true
-            ]);
-            return redirect()->to('/dashboard');
-        } else {
-            // Login failed
-            return redirect()->back()->with('error', 'Invalid credentials')->withInput();
+        // check username //
+        if(!$user_model){
+            // invalid username //
+            return redirect()->back()->with('error', 'User name not found!')->withInput();            
+        }else{
+            // verify password //
+            if (password_verify($password, $user_model['password'])) {
+                // login success - store user session //
+                $session->set([
+                    // 'user_id' => $user['id'],
+                    'username' => $user_model['username'],
+                    'isLoggedIn' => true
+                ]);
+                return redirect()->to('/dashboard');
+            } else {
+                // Login failed
+                return redirect()->back()->with('error', 'Invalid credentials')->withInput();
+            }
         }
+
+        
     }
 
     public function logout()

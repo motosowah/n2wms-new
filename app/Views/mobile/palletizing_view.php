@@ -53,6 +53,12 @@ Palletizing - WMS Mobile New
 <hr/>
 
 <!-- TEMPORARY ITEMS LIST -->
+<style>
+/* .card-stacked{
+  box-shadow: 3px 3px silver;
+  color: red;
+} */
+</style>
 <div id="items_list">
 
 </div>
@@ -95,18 +101,17 @@ $(document).ready(function(){
 
 
   // autoload pallet and rack values from cookies //
-  $('#pallet').val(CookieUtils.get('pallet'));
-  $('#rack').val(CookieUtils.get('rack'));
+  // $('#pallet').val(CookieUtils.get('pallet'));
+  // $('#rack').val(CookieUtils.get('rack'));
 
 
   // - autocomplete pallet code - //
   $('#pallet').autocomplete({
     data: {},
-    limit: 5, // max results
-    minLength: 1, // start after 2 chars
+    limit: 5,
+    minLength: 1,
     onAutocomplete: function(val) {
       console.log("Selected:", val);
-      // autosave pallet code value //
       CookieUtils.set('pallet', val);
     }
   });
@@ -116,21 +121,45 @@ $(document).ready(function(){
 
     if (query.length >= 1) {
       $.ajax({
-        url: '/mobile/search_pallet',   // your endpoint
-        data: { search: query },  // send query string
+        url: '/mobile/search_pallet',   
+        data: { search: query },  
+        dataType: 'json', // Deteksi Error 1: Memaksa deteksi jika server tidak kirim JSON valid
         success: function(res) {
-          // assume res is array: ["Apple", "Banana", "Orange"]
-          console.log(res);
-          let data = {};
-          res.forEach(item => { data[item] = null }); // Materialize expects { "Text": null }
+          console.log("Server Response:", res);
           
-          // update autocomplete source
-          $('#pallet').autocomplete('updateData', data);
-          $('#pallet').autocomplete('open'); // reopen dropdown
+          // Deteksi Error 2: Cek apakah response kosong atau bukan array []
+          if (!res || !Array.isArray(res) || res.length === 0) {
+            console.warn("Peringatan: Data kosong atau format bukan array.");
+            $('#pallet').autocomplete('updateData', {}); // Kosongkan dropdown jika error data
+            return;
+          }
+
+          // Deteksi Error 3: Bungkus dengan try-catch agar jika res.forEach gagal, app tidak crash
+          try {
+            let data = {};
+            res.forEach(item => { data[item] = null }); 
+            
+            $('#pallet').autocomplete('updateData', data);
+            $('#pallet').autocomplete('open'); 
+          } catch (runtimeError) {
+            console.error("Gagal memproses data autocomplete:", runtimeError);
+          }
+        },
+        // Deteksi Error 4: Menangani HTTP Status Code Error (404, 500, Timeout, dll)
+        error: function(xhr, status, error) {
+          console.error("=== AJAX ERROR DETECTED ===");
+          console.error("Status Tipe:", status);       // e.g., "timeout", "error", "parsererror"
+          console.error("HTTP Code:", xhr.status);     // e.g., 404, 500
+          console.error("Pesan Error:", error);        // Pesan teks error dari browser
+          console.error("Response Server:", xhr.responseText); // Isi asli dari backend (jika ada HTML error)
+          
+          // Opsional: Berikan alert ke user atau reset autocomplete
+          $('#pallet').autocomplete('updateData', {});
         }
       });
     }
   });
+
 
 
   // - autocomplete rack code - //
@@ -239,6 +268,7 @@ function validate_form(){
       data: {},
       dataType: 'json', 
       success: function(response) {
+          $(".progress").hide(); // hide progress
           console.log(response);
           if(response.status == "ok"){
             // - response ok - //
@@ -302,6 +332,7 @@ function validate_form(){
             
 
           }else if(response.status == "error"){
+            $(".progress").hide(); // hide progress
             // - errors found - //
             // invalid pallet code //
             console.log(' > invalid pallet code');
@@ -317,6 +348,7 @@ function validate_form(){
           }
       },
       error: function(xhr, status, error) {
+          $(".progress").hide(); // hide progress
           // if server send invalid JSON reply //
           console.error('Error:', error); 
           console.error('Invalid server response:', xhr.responseText);
@@ -329,6 +361,7 @@ function validate_form(){
       }
     });
   }else{
+    $(".progress").hide(); // hide progress
     pallet_valid = false;
     console.log(' > empty pallet code');
     $('#pallet').focus();

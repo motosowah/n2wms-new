@@ -64,7 +64,8 @@
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.1/dist/js.cookie.min.js"></script> -->
+    <script src="/assets/js/js.cookie.min.js"></script>
 
     <!-- DATATABLES -->
     <link rel="stylesheet" type="text/css" href="/assets/jquery.dataTables.min.css">
@@ -77,6 +78,11 @@
 
     <!-- sweetalert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- tabulator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.4.0/js/tabulator.min.js" integrity="sha512-QEm/YyHse/1FVEczmITPosuIcPRjK1FmVsw7M5yoxogODzb3B/mao7WKabBLrM6jT8VCahLCsbsaGvtHkFmAQQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.4.0/css/tabulator.min.css" integrity="sha512-EJ6lxy7335ihpAJmiAeANxknYr5UhPDarr/7TWUAoTSZxK/j0UsdusF3uEYCe8nGwpOyHXnbuAiCanaOvyssgA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.4.0/css/tabulator_bootstrap5.min.css" integrity="sha512-0RI0bHx7uAvQfAx6SzPtCTvM4uisGgw0E0KsannoudCxSH0WR0Txt328n2cUW778t44PbYj2G5PhgfXxvJIz+A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <style>
     body {
@@ -122,7 +128,7 @@
             <!--begin::User Menu Dropdown-->
             <li class="nav-item dropdown user-menu">
               <a href="/n2wms/profile" class="nav-link">
-                <span class="d-none d-md-inline" style="color: white;"><?= esc($username) ?></span>
+                <span class="d-none d-md-inline" style="color: white;">Welcome [<strong><?= esc($username) ?></strong>]</span>
               </a>
               
             </li>
@@ -166,7 +172,7 @@
               id="navigation"
             >
               <li class="nav-item">
-                <a href="#" class="nav-link">
+                <a href="/" class="nav-link">
                   <i class="nav-icon bi bi-speedometer"></i>
                   <p>
                     Dashboard
@@ -187,7 +193,7 @@
               <!-- -- TRANSACTION --  -->
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-copy"></i>
                   <p>
                     Transaction
                     <i class="nav-arrow bi bi-chevron-right"></i>
@@ -242,7 +248,7 @@
               <!-- -- MASTER DATA --  -->
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-diagram-3"></i>
                   <p>
                     Master Data
                     <i class="nav-arrow bi bi-chevron-right"></i>
@@ -252,19 +258,50 @@
                   <li class="nav-item">
                     <a href="./widgets/small-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Item</p>
+                      <p>Item Master</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="./widgets/info-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Rack</p>
+                      <p>Rack Master</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="./widgets/cards.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
-                      <p>Pallet</p>
+                      <p>Pallet Master</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <!-- -- REPORTS --  -->
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-list-columns-reverse"></i>
+                  <p>
+                    Report
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="/report/palletizing" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Palletizing Report</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="/report/movement" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Movement Report</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="/report/outbound" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Outbound Report</p>
                     </a>
                   </li>
                 </ul>
@@ -273,7 +310,7 @@
               <!-- -- INBOUND --  -->
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-arrow-in-down"></i>
                   <p>
                     Inbound
                     <i class="nav-arrow bi bi-chevron-right"></i>
@@ -310,7 +347,7 @@
               <!-- -- OUTBUND --  -->
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-arrow-up"></i>
                   <p>
                     Outbound
                     <i class="nav-arrow bi bi-chevron-right"></i>
@@ -327,31 +364,6 @@
                     <a href="./widgets/info-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Production Issue</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-
-              <!-- -- MOVEMENT --  -->
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
-                  <p>
-                    Movement
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="./widgets/small-box.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Rack to Rack</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="./widgets/info-box.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Pallet to Pallet</p>
                     </a>
                   </li>
                 </ul>
@@ -385,7 +397,7 @@
               <!-- -- SETTING --  -->
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-sliders"></i>
                   <p>
                     Settings
                     <i class="nav-arrow bi bi-chevron-right"></i>
@@ -414,7 +426,7 @@
               </li>
               <li class="nav-item">
                 <a href="/logout" class="nav-link">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-person-lock"></i>
                   <p>
                     Logout
                   </p>
@@ -605,7 +617,7 @@
 .corner-loading{
     display: none;
     /* right: 0; */
-    left: 0;
+    right: 0;
     bottom: 0;
     z-index: 2000;
     /* width: 50px; */
@@ -635,8 +647,9 @@
 .dots-loader span {
     width: 8px;
     height: 8px;
-    /* background-color: #333; */
-    background-color:#3fd2ff;
+    background-color: #333;
+    /* background-color: #3fd2ff; */
+    /* background-color: white; */
     /* background-color: silver; */
     border-radius: 50%;
     display: inline-block;
@@ -694,7 +707,44 @@ function loadingEnd(){
     $(".corner-loading").hide();
 }
 */
+
+
+// - CREATE TOAST MESSAGE - //
+function createToast(title, body, type = 'primary') {
+  // Create a container if it doesn't exist
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container position-fixed top-0 end-0 p-3';
+    container.style.zIndex = '1055';
+    document.body.appendChild(container);
+  }
+
+  // Toast HTML template
+  const toastId = 'toast-' + Date.now();
+  const toastHtml = `
+    <div id="${toastId}" class="toast toast-${type} align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">${title}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">${body}</div>
+    </div>`;
+
+  container.insertAdjacentHTML('beforeend', toastHtml);
+
+  // Initialize and show
+  const toastElement = document.getElementById(toastId);
+  const toast = new bootstrap.Toast(toastElement);
+  toast.show();
+
+  // Remove element from DOM after it hides
+  toastElement.addEventListener('hidden.bs.toast', () => {
+    toastElement.remove();
+  });
+}
 </script>
+
 
 <!-- -------------------------------------- -->
 

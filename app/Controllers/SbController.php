@@ -2,12 +2,66 @@
 
 namespace App\Controllers;
 
+use App\Models\Delivery;
+use App\Models\UserModel;
+
 class SbController extends BaseController
 {
+
+    protected $deliveryModel;
+    protected $userModel;
+
+    public function __construct()
+    {
+        $this->deliveryModel = new Delivery(); // Load the model
+        $this->userModel = new UserModel(); // Load the model
+    }
+
     public function index(): string
     {
         return view('sb/sb_main');
     }
+
+
+    // model test sandbox //
+    public function model_test(): string
+    {
+        // print_r($this->deliveryModel->findAll());
+
+        // return view('sb/sb_main');
+        // return ("model test");
+        // return true;
+
+        $model = $this->deliveryModel
+            ->orderBy('id_user', 'ASC')
+            ->findAll()
+            // ->get()->getResult()
+            ;
+        $data = print_r($model, true);
+        return view('sb/model_test', ['data' => $data]);
+    }
+
+
+    // list all users //
+    public function list_users(): string
+    {
+        // print_r($this->deliveryModel->findAll());
+
+        // return view('sb/sb_main');
+        // return ("model test");
+        // return true;
+
+        $model = $this->userModel
+            ->orderBy('id_user', 'ASC')
+            ->findAll()
+            // ->get()->getResult()
+            ;
+        print_r($model);
+
+        $data = print_r($model, true);
+        return view('sb/list_users', ['data' => $model]);
+    }
+
 
 
     // barcode test AJAX page //
@@ -167,6 +221,15 @@ class SbController extends BaseController
         
     }
 
+
+    public function update_stock(){
+        echo "<pre>";
+        // update stock table //
+        $model = new \App\Models\StockModel();
+        // $query = $model->insert_stock($transaction, $doc_no, $item_code, $lot_no, $rack, $pallet, $qty, 0, $username);
+        $query = $model->insert_stock('test_trx', 'direct system test', 'M1AR05100000', 'XXX', 'TEMP_REC', 'A00000888', 100, 0, 'sandbox');
+        echo "</pre>";
+    }
 
 
 }

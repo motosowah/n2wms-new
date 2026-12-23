@@ -67,7 +67,7 @@ Stock Detail - N2WMS New | Warehouse Management System
         <div id="table_stock_detail_overlay" class="table-overlay">
             Loading...
         </div>
-        <table id="table_stock_detail" class='stripe nowrap' width="100%">
+        <table id="table_stock_detail" class='table table-striped nowrap' width="100%">
         <thead>
         <tr>
             <th>Plant</th>

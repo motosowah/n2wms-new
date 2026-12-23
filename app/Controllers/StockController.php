@@ -11,6 +11,8 @@ class StockController extends BaseController
             'username' => session()->get('username'),
         ];
 
+        log_message('debug', print_r(session()->get(), TRUE));
+
         // authentication required //
         if (!session()->get('isLoggedIn')) {
             return redirect()->to('/login');

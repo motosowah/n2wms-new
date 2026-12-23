@@ -67,7 +67,7 @@ class StagingController extends BaseController
                     // log_message('debug', print_r($data, TRUE));
 
                     // moving each stock //
-                    $query = $model->move_stock($data['pallet'], $data['pallet'], $data['rack'], $rack_dest, $data['item_code'], $data['lot_no'], $data['qty_available'], $username);
+                    $query = $model->move_stock('rack_to_rack', $data['pallet'], $data['pallet'], $data['rack'], $rack_dest, $data['item_code'], $data['lot_no'], $data['qty_available'], $username);
 
                     if($query){
                         log_message('info', " - stock data moved ");
@@ -141,6 +141,47 @@ class StagingController extends BaseController
 
     // - get items inside pallet - //
     public function get_item_pallet(){
+        $pallet = $this->request->getGet('pallet');
+        log_message('info', " > get item from pallet $pallet");
+
+        // search stock data //
+        $model = new \App\Models\StockModel();
+        $results = $model->get_stock_detail("%%", "%%", "%%", "%%", "%%", "%$pallet%");
+
+        // log_message('debug', print_r($results, true));
+        // print_r($results);
+
+        // parse data row //
+        $line = Array();
+        $id = 1;
+        foreach ($results as $row) {
+            $data = Array();
+            $data['id'] = strval($id);
+            $data['plant'] = $row['whs_code'];
+            $data['item_code'] = $row['item_code'];
+            $data['item_desc'] = $row['item_desc'];
+            $data['lot_no'] = $row['lot_no'];
+            $data['rack'] = $row['str_location'];
+            $data['pallet'] = $row['pallet_code'];
+            $data['qty_on_hand'] = $row['inv_on_hand'];
+            $data['qty_allocated'] = $row['inv_allocated'];
+            $data['qty_available'] = $row['available_stock'];
+            array_push($line, $data);
+            $id++;
+        }
+        // print_r($line);
+
+        $response['status'] = "ok";
+        $response['data'] = $line;
+
+        // return $this->response->setJSON($response);
+        return $this->response->setJSON($line);
+
+    }
+
+
+    // - get items inside pallet - //
+    public function get_item_pallet2(){
         $pallet = $this->request->getGet('pallet');
         log_message('info', " > get item from pallet $pallet");
 

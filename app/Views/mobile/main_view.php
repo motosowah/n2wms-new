@@ -57,43 +57,45 @@ body{
     <div class="col s6">
       <a href="/mobile/staging">
       <div class="card-panel">
-        <i class="material-icons large blue-text">shopping_cart</i>
+        <i class="material-icons large blue-text">shelves</i>
         <p>Staging</p>
       </div>
       </a>
     </div>
 
     <div class="col s6">
+      <a href="/mobile/splitting">
       <div class="card-panel">
-        <i class="material-icons large blue-text">shopping_cart</i>
-        <p>Moving</p>
-      </div>
-    </div>
-
-    <div class="col s6">
-      <div class="card-panel">
-        <i class="material-icons large blue-text">shopping_cart</i>
+        <i class="material-icons large blue-text">format_indent_increase</i>
         <p>Splitting</p>
       </div>
+      </a>
     </div>
 
     <div class="col s6">
       <div class="card-panel">
-        <i class="material-icons large blue-text">shopping_cart</i>
+        <i class="material-icons large blue-text">local_shipping</i>
         <p>Delivery</p>
       </div>
     </div>
 
     <div class="col s6">
       <div class="card-panel">
-        <i class="material-icons large blue-text">shopping_cart</i>
+        <i class="material-icons large blue-text">outbound</i>
         <p>Outbound</p>
       </div>
     </div>
 
     <div class="col s6">
       <div class="card-panel">
-        <i class="material-icons large blue-text">shopping_cart</i>
+        <i class="material-icons large blue-text">checklist</i>
+        <p>Loading</p>
+      </div>
+    </div>
+
+    <div class="col s6">
+      <div class="card-panel">
+        <i class="material-icons large blue-text">check_box</i>
         <p>Stock</p>
       </div>
     </div>

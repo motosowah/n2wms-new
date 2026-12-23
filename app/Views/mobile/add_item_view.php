@@ -26,6 +26,7 @@ Add Item - Palletizing - WMS Mobile New
           <div class="input-field col s12" style="position: relative;">
             <input id="barcode" type="text" class="validate">
             <label for="barcode">Scan Barcode</label>
+            <span class="helper-text" id="barcode_helper" data-error="Invalid barcode!"></span>
             
             <a class="btn-floating waves-effect waves-light" 
               onclick="send_barcode()" 
@@ -99,12 +100,20 @@ Add Item - Palletizing - WMS Mobile New
               <input id="search_item" type="text" class="" value="">
               <label for="search_item">Search Item</label>
             </div>
+
+            <style>
+            .box{
+              box-shadow: 3px 3px silver;
+            }
+            </style>
           
             <!-- found items list -->
             <div id="items_found_list"></div>
           </div>
           
 
+          <!-- MANUAL ENTRY FORM -->
+          <!-- ----------------- -->
           <div id="manual_entry_form">
             <div class="input-field col s12">
               <input id="item_code_manual" type="text" class="" value=" " readonly>
@@ -119,6 +128,7 @@ Add Item - Palletizing - WMS Mobile New
             <div class="input-field col s12">
               <input id="lot_no_manual" type="text" class="validate" value=" ">
               <label for="lot_no_manual">Lot Number</label>
+              <span class="helper-text" id="lot_no_manual_helper" data-error="Invalid Lot Number"></span>
             </div>
 
             <div class="row">
@@ -241,19 +251,22 @@ Add Item - Palletizing - WMS Mobile New
 $(document).ready(function(){
   console.log('jquery loaded');
   $('select').formSelect();
-  // activate tabs //
-  // $('.tabs').tabs();
+  // - activate tabs - //
 
+  // tab switching event //
   $('.tabs').tabs({
     onShow: function(tab) {
       // tab = the activated tab content (div)
       console.log("Switched to:", tab.id);
 
+      // on switching to manual entry //
       if (tab.id === "search") {
-        // Run your function only when switching to Tab 2
-        // myFunction();
-        // alert('search tab clicked');
         $('#search_item').focus();
+      }
+
+      // on switching to barcode scan //
+      if (tab.id === "scan") {
+        $('#barcode').focus();
       }
     }
   });
@@ -264,9 +277,11 @@ $(document).ready(function(){
   // on barcode input enter key press //
   $('#barcode').on('keyup', function(e) {
     if (e.key === "Enter" || e.keyCode === 13) {
-        send_barcode();
+      send_barcode();
     }
   });
+
+  $('#barcode').focus();
 
 
   // - auto calculate total qty - //
@@ -281,6 +296,7 @@ $(document).ready(function(){
       "CAN": null,
       "PAIL": null,
       "DRUM": null,
+      "IBC": null,
       "BAG": null,
       "PCS": null,
     },
@@ -367,55 +383,68 @@ function calculate_qty(){
 }
 
 
-// - send barcode to server - //
+// - send barcode data to server - //
 function send_barcode(){
+  $('#barcode_helper').show();
   var barcode = $('#barcode').val();
-
-  $.ajax({
-    url: '/mobile/barcode',
-    type: 'GET',
-    data: {
-        scan: barcode,
-    },
-    dataType: 'json', 
-    success: function(response) {
-        console.log(response);
-        if(response.status == "ok"){
-          // - response ok - //
+  console.log(barcode);
+  // if barcode not empty //
+  if(barcode.length > 0){
+    // send barcode data to server //
+    $.ajax({
+      url: '/mobile/barcode',
+      type: 'GET',
+      data: {
+          scan: barcode,
+      },
+      dataType: 'json', 
+      success: function(response) {
           console.log(response);
-          // place item data into forms //
-          $('#item_code').val(response.item_code);
-          $('#item_desc').val(response.item_desc);
-          $('#lot_no').val(response.lot_no);
-          $('#size').val(response.size);
-          // focus to input pcs //
-          $('#qty_pcs').focus();
-          
-        }else if(response.status == "error"){
-          // - errors found - //
-          // alert('invalid barcode');
-          $('#barcode').focus();
-          // open modal window //
-          $('#modal_invalid_item').modal('open');
-        }
-    },
-    error: function(xhr, status, error) {
-        // if server send invalid JSON reply //
-        console.error('Error:', error); 
-        console.error('Invalid server response:', xhr.responseText);
-    },
-    beforeSend: function () {
-        $(".progress").show(); // display progress
-    },
-    complete: function () {
-        $(".progress").hide(); // hide progress
-    }
-  });
+          if(response.status == "ok"){
+            // - response ok - //
+            console.log(response);
+            // place item data into forms //
+            $('#item_code').val(response.item_code);
+            $('#item_desc').val(response.item_desc);
+            $('#lot_no').val(response.lot_no);
+            $('#size').val(response.size);
+            // focus to input pcs //
+            $('#qty_pcs').focus();
+            
+          }else if(response.status == "error"){
+            // - errors found - //
+            // alert('invalid barcode');
+            $('#barcode').focus();
+            // open modal window //
+            $('#modal_invalid_item').modal('open');
+          }
+      },
+      error: function(xhr, status, error) {
+          // if server send invalid JSON reply //
+          console.error('Error:', error); 
+          console.error('Invalid server response:', xhr.responseText);
+      },
+      beforeSend: function () {
+          $(".progress").show(); // display progress
+      },
+      complete: function () {
+          $(".progress").hide(); // hide progress
+      }
+    });
+  }else{
+    // invalid barcode //
+    console.log('invalid barcode');
+    $('#barcode_helper').show();
+  }
+  
 }
 
 
 // - save item into temporary palletizing list - //
 function save_item(){
+  // validate form //
+  var barcode = $('#barcode').val();
+  
   // create item data //
   var data = Array();
   data['item_code'] = $('#item_code').val();
@@ -473,6 +502,21 @@ function save_item(){
 
 // - save item into temporary palletizing list (MANUAL) - //
 function save_item_manual(){
+  var lot_no = $('#lot_no_manual').val();
+
+  // get entered pallet //
+  var pallet = CookieUtils.get('pallet');
+  if(pallet.length > 0){
+    
+  }else{
+    $(".progress").hide(); // hide progress
+    pallet_valid = false;
+    console.log(' > empty pallet code');
+    $('#pallet').focus();
+    $('#pallet').select();
+    $('#pallet_helper').show();
+    $('#lot_no_manual').addClass('invalid').removeClass('valid');
+  }
   // send item data to server //
   $.ajax({
     url: '/mobile/add_temp_pltz',

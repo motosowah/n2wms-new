@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Braille Spinner jQuery</title>
+    <!-- Meload jQuery via CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        textarea { font-family: monospace; font-size: 16px; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <h3>Animasi Loading di Textarea</h3>
+    <div id="myTextarea" rows="4" cols="40" style="font-weight: bold; font-size: 32px;">Klik tombol di bawah...</div>
+    <br><br>
+    <spin id="spinner_text" style="font-weight: bold; font-size: 32px;"></spin>
+    <button id="startBtn">Mulai Proses</button>
+
+    <script>
+    $(document).ready(function() {
+        // 1. Definisikan array karakter spinner Braille
+        const brailleSpinner = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+        let timer = null;
+        let index = 0;
+
+        ticker = setInterval(function() {
+            // Ambil karakter braille saat ini berdasarkan index
+            let currentSpinner = brailleSpinner[index];
+            
+            // Update teks di dalam textarea menggunakan jQuery .val()
+            $('#spinner_text').text(`${currentSpinner}`);
+            
+            // Naikkan index, balikkan ke 0 jika sudah mencapai batas akhir array
+            index = (index + 1) % brailleSpinner.length;
+        }, 80); // 80ms adalah kecepatan ideal untuk spinner Braille agar terlihat mulus
+
+        
+        $('#startBtn').click(function() {
+            // Mencegah duplikasi interval jika tombol diklik berkali-kali
+            clearInterval(timer);
+            
+            // 2. Jalankan animasi menggunakan setInterval
+            timer = setInterval(function() {
+                // Ambil karakter braille saat ini berdasarkan index
+                let currentSpinner = brailleSpinner[index];
+                
+                // Update teks di dalam textarea menggunakan jQuery .val()
+                $('#myTextarea').html(`${currentSpinner}`);
+                
+                // Naikkan index, balikkan ke 0 jika sudah mencapai batas akhir array
+                index = (index + 1) % brailleSpinner.length;
+            }, 80); // 80ms adalah kecepatan ideal untuk spinner Braille agar terlihat mulus
+        });
+    });
+    </script>
+
+</body>
+</html>

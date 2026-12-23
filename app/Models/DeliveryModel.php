@@ -14,6 +14,116 @@ class DeliveryModel extends Model
     {
         $this->db = \Config\Database::connect();
 
+        // - create views for data display - //
+        $sql = "
+CREATE OR REPLACE VIEW public._delivery_generate_balance_view
+AS WITH sap AS (
+         SELECT dssls100t.shipping_point_receiving_pt AS plant,
+            dssls100t.deliv_date_from_to AS do_date,
+            dssls100t.delivery AS do_no,
+            COALESCE(sum(dssls100t.actual_delivery_qty), 0::double precision) AS delivery_qty
+           FROM dssls100t
+          GROUP BY dssls100t.shipping_point_receiving_pt, dssls100t.deliv_date_from_to, dssls100t.delivery
+        ), on_process AS (
+         SELECT mobt400t_temp.doc_number::text AS do_no,
+            COALESCE(sum(mobt400t_temp.inv_qty), 0::double precision) AS on_process_picking_qty
+           FROM mobt400t_temp
+          GROUP BY mobt400t_temp.doc_number
+        ), finished AS (
+         SELECT mobt400t.doc_number::text AS do_no,
+            COALESCE(sum(mobt400t.inv_qty), 0::numeric) AS finished_picking_qty
+           FROM mobt400t
+          GROUP BY mobt400t.doc_number
+        )
+ SELECT s.plant,
+    s.do_date,
+    s.do_no,
+    ( SELECT dssls100t.name_of_the_ship_to_party
+           FROM dssls100t
+          WHERE dssls100t.delivery::text = s.do_no::text
+         LIMIT 1) AS customer,
+    s.delivery_qty,
+    COALESCE(op.on_process_picking_qty, 0::double precision) AS on_process_picking_qty,
+    COALESCE(f.finished_picking_qty, 0::numeric) AS finished_picking_qty,
+    s.delivery_qty - COALESCE(op.on_process_picking_qty, 0::double precision) - COALESCE(f.finished_picking_qty, 0::numeric)::double precision AS outstanding_stock
+   FROM sap s
+     LEFT JOIN on_process op ON op.do_no = s.do_no::text
+     LEFT JOIN finished f ON f.do_no = s.do_no::text;
+";
+        $this->db->query($sql);
+
+
+        $sql = "
+CREATE OR REPLACE VIEW public._delivery_on_process_view
+AS SELECT DISTINCT on_process.id_t,
+    on_process.trans_type,
+    sap_data.shipping_point_receiving_pt AS plant,
+    on_process.doc_number,
+    sap_data.name_of_the_ship_to_party AS customer,
+    sap_data.deliv_date_from_to AS do_date,
+    on_process.pallet_no,
+    on_process.storage_location,
+    on_process.item_code,
+    on_process.lot_no,
+    on_process.inv_qty AS quantity,
+    on_process.created_by,
+    on_process.created_date,
+    item_master.item_desc,
+    item_master.inv_unit,
+    item_master.str_unit
+   FROM mobt400t_temp on_process
+     LEFT JOIN cmitm001t item_master ON on_process.item_code::text = item_master.item_code::text
+     LEFT JOIN dssls100t sap_data ON on_process.doc_number::text = sap_data.delivery::text;
+";
+        $this->db->query($sql);
+
+
+        $sql = "
+CREATE OR REPLACE VIEW public._delivery_finished_view
+AS SELECT finished.id_t,
+    sap_data.shipping_point_receiving_pt AS plant,
+    finished.doc_number,
+    sap_data.deliv_date_from_to AS do_date,
+    sap_data.name_of_the_ship_to_party AS customer,
+    finished.item_code,
+    finished.item_desc,
+    finished.lot_no,
+    finished.storage_location AS rack,
+    finished.pallet_no AS pallet,
+    finished.inv_qty AS qty,
+    'KG'::text AS unit,
+    finished.created_by,
+    finished.created_date
+   FROM mobt400t finished
+     LEFT JOIN ( SELECT DISTINCT ON (dssls100t.delivery) dssls100t.delivery,
+            dssls100t.shipping_point_receiving_pt,
+            dssls100t.deliv_date_from_to,
+            dssls100t.name_of_the_ship_to_party
+           FROM dssls100t) sap_data ON sap_data.delivery::text = finished.doc_number::text;
+";
+        $this->db->query($sql);
+
+
+        $sql = "
+CREATE OR REPLACE VIEW public._stock_balance_view
+AS SELECT stock_table.whs_code AS plant,
+    stock_table.item_code,
+    item_master.item_desc,
+    stock_table.lot_no,
+    stock_table.pallet_code,
+    stock_table.str_location,
+    stock_table.inv_on_hand,
+    stock_table.inv_allocated,
+    COALESCE(stock_table.inv_on_hand, 0::numeric) - COALESCE(stock_table.inv_allocated, 0::numeric) AS available_stock
+   FROM dsinv002t stock_table
+     LEFT JOIN cmitm001t item_master ON stock_table.item_code::text = item_master.item_code::text
+  WHERE stock_table.inv_on_hand > 0::numeric
+";
+        $this->db->query($sql);
+
+
+
+
     }
     
 

@@ -22,23 +22,23 @@ class ItemController extends BaseController
     
     // - get item description from item code - //
     public function get_item_desc($item_code = ""){
-        // $item_code = $this->request->getGet('item_code');
-        // echo $item_code;
         $model = new \App\Models\MasterModel();
         $result = $model->get_item_descr($item_code);
-        // print_r($result);
+
+        log_message('info', " >> fetching item descr ...");
+        log_message('debug', print_r($result, true));
         
-        // echo $item_desc;
-        $response['status'] = "ok";
         if($result){
+            $response['status'] = "ok";
             $item_desc = $result['item_desc'];
             $response['item_desc'] = $item_desc;
         }else{
+            $response['status'] = "error";
             $response['item_desc'] = "";
         }
-        
 
-        echo json_encode($response);
+        // echo json_encode($response);
+        return $this->response->setJSON($response);
     }
 
 

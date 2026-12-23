@@ -133,6 +133,7 @@ $(document).ready(function(){
       "CAN": null,
       "PAIL": null,
       "DRUM": null,
+      "IBC": null,
       "BAG": null,
     },
     minLength: 0,

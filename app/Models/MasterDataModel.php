@@ -15,11 +15,20 @@ class MasterDataModel extends Model
     }
 
 
-    // get item name from item code //
+    // - get item name from item code - //
     public function get_item_descr($item_code){
-        return $this->db->table('cmitm001t')
-                 ->getWhere(['item_code' => $item_code])
-                 ->getRowArray();
+        $builder = $this->db->table('cmitm001t')
+            ->getWhere(['item_code' => $item_code])
+            ->getRowArray();
+
+        if(isset($builder)){
+            return $builder;
+        }else{
+            // item code not found //
+            log_message('debug', " -- item code [$item_code] not found -- ");
+            return false;
+        }
+
 
         /*
         $sql = "SELECT item_desc FROM cmitm001t WHERE item_code = ?";
@@ -32,9 +41,19 @@ class MasterDataModel extends Model
     // search item //
     public function search_item($plant, $item_desc){
 
+        /*
         $sql = "SELECT * FROM cmitm001t WHERE item_code ILIKE ? OR item_desc ILIKE ? LIMIT 15";
                         
         return $this->db->query($sql, ["%$item_desc%", "%$item_desc%"])->getResultArray();
+        */
+        
+        $builder = $this->db->table('cmitm001t');
+        $builder->like('item_desc', $item_desc, 'both', null, true); 
+        return $builder->orderBy('item_desc', 'ASC')
+                    ->limit(20)
+                    ->get()
+                    ->getResultArray();
+
     }
 
 

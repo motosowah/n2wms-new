@@ -94,6 +94,7 @@ Staging - N2WMS New | Warehouse Management System
 </style>
 
 <!-- Spinner Overlay -->
+<!--
 <div id="spinnerOverlay" class="spinner-overlay">
   <div class="d-flex flex-column align-items-center">
     <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
@@ -104,18 +105,19 @@ Staging - N2WMS New | Warehouse Management System
     </div>
   </div>
 </div>
+-->
+<script>
+// Demo: Remove spinner after 2 seconds
+/*
+window.addEventListener('load', () => {
+    setTimeout(() => {
+    document.getElementById('spinnerOverlay').style.display = 'none';
+    }, 1000);
+});
+*/
+</script>
 
-
-  <script>
-    // Demo: Remove spinner after 2 seconds
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('spinnerOverlay').style.display = 'none';
-      }, 1000);
-    });
-  </script>
-
-<div class="card card-outline card-primary" style="max-width: 500px; min-height: 500px;">
+<div class="card card-outline card-primary" style="max-width: 500px; min-height: 600px;">
   <div class="card-body">
     <input type="hidden" id="rack_source" />
     <input type="hidden" id="items_count" />
@@ -124,7 +126,12 @@ Staging - N2WMS New | Warehouse Management System
     <input type="hidden" id="rack_valid" value="false" />
     
     <label for="plant" class="form-label">Plant</label>
-    <input type="text" class="form-control plant" id="plant" placeholder="Plant" value="<?=esc($default_plant)?>" />
+    <select class="form-select" id="plant" required="">
+        <option>ID1A</option>
+        <option>ID1C</option>
+        <option>ID1D</option>
+        <option>ID1E</option>
+    </select>
     <div class="invalid-feedback" id="invalid_plant">Please Enter Plant</div>
 <!--
     <label for="pallet" class="form-label">Pallet Code</label>
@@ -134,14 +141,16 @@ Staging - N2WMS New | Warehouse Management System
     <label for="pallet" class="form-label">Pallet Code</label>
     <div class="d-flex align-items-center gap-2">
         <input type="text" class="form-control" id="pallet" placeholder="Pallet Code" value="" />
+        <!-- next button -->
+        <img src="/images/angles-right-solid-full.svg" style="width: 32px; cursor: pointer;" onclick="check_pallet_code()" />
+        <!-- dot progress spinner -->
         <div class="dot-spinner" id="pallet_loading" style="display: none;">
             <span></span><span></span><span></span>
         </div>
     </div>
     <div class="invalid-feedback" id="invalid_pallet">Invalid Pallet Code</div>
 
-    
-    <label for="rack" class="form-label">Rack Code</label>
+    <label for="rack" class="form-label">Destination Rack</label>
     <div class="d-flex align-items-center gap-2">
         <input type="text" class="form-control" id="rack" placeholder="Destination Rack" value="" />
         <div class="dot-spinner" id="rack_loading" style="display: none;">
@@ -152,22 +161,127 @@ Staging - N2WMS New | Warehouse Management System
 
     <hr/>
     <div class="row">
-        <div class="col-2" style="margin-right: 100px;">
-            <button id="btn_save" class="btn btn-success" onclick="save_staging()">SAVE</button>
+        <div class="col-4">
+            <button id="btn_save" class="btn btn-success" onclick="save_staging()">
+                <i class="bi bi-floppy2-fill me-2"></i> SAVE
+            </button>
+            
+            
         </div>
-        <div class="col-1 text-end">
-            <div class="spinner-border text-success mb-3" role="status" id="saving" style="display: none;">
+        <div class="col-8">
+            <div class="spinner-border text-success" role="status" id="saving" style="display: none;">
+            <!-- <div class="spinner-border text-success" role="status" id="saving"> -->
                 <span class="sr-only">Saving...</span>
             </div>
         </div>
     </div>
+
+    <!-- <div class="row mt-2">
+        <div class="col-4">
+        <button id="btn_test" class="btn btn-secondary" onclick="test()">
+            <i class="bi bi-wrench me-2"></i> TEST
+        </button>
+        </div>
+    </div> -->
+
+    <script>
+    // - test function - //
+    function test(){
+        console.log("calling test function");
+        // Usage Example
+        // createToast('System Alert', 'Your session is about to expire.', 'warning');
+        createToast('Success!', 'Something successfully executed', 'success');
+    }
+    </script>
+
     <hr/>
 
-    <div class="card card-outline card-success" style="min-height: 300px;">
+    <!-- ITEMS LIST -->
+    <div id="items-table" style="width: 100%;"></div>
+    <!-- tabulator table -->
+    <script>
+    $(document).ready(function() {
+        console.log("running tabulator");
+        // create clickable link on table rows //
+        function linkFormatter(cell) {
+            var rowData = cell.getRow().getData(); // Get data for the specific row
+            var id = rowData.id;                  // Extract row item id
+            var cellValue = cell.getValue();      // Get cell's current text string
+
+            var destinationUrl = "/palletizing/edit_item/?id=" + id; 
+
+            // Return a raw native link component
+            return '<a class="table-row-link" href="' + destinationUrl + '">' + cellValue + '</a>';
+        }
+
+        // activate the table //
+        table = new Tabulator("#items-table", {
+            ajaxURL: "/staging/get_item_pallet", 
+            ajaxConfig: "GET",
+            ajaxParams: {
+                pallet: $('#source_pallet').val(),
+            },
+            dataLoading: function(data) {
+                console.log("Loading started... Show your custom loader here.");
+                console.log(data);
+            },
+            dataLoaded: function(data) {
+                console.log("Loading completed! Hide your loader here.");
+                console.log(data);
+            },
+            ajaxError: function(error){
+                console.error("Tabulator Ajax Error: ", error);
+            },
+            layout: "fitData", 
+            movableColumns: true,      // Allow column dragging
+            resizableRows: true,       // Allow row resizing
+            initialSort: [             // Set initial sorting criteria
+                {column: "item_desc", dir: "asc"},
+            ],
+            columns: [                 // Define table columns
+                // {title: "Item Code", field: "item_code", formatter: linkFormatter},
+                {title: "Item Description", field: "item_desc"},
+                {title: "Lot Number", field: "lot_no"},
+                {title: "Qty", field: "qty_available", hozAlign: "right"},
+            ],
+            // Triggered whenever a user clicks anywhere on a row
+            rowClick: function(e, row){
+                console.log('row clicked');
+                // 1. Get the data object for the clicked row
+                var rowData = row.getData(); 
+                // 2. Extract the specific 'id' parameter
+                var rowId = rowData.id; 
+                // 3. Execute your custom callback function
+                alert(rowId);
+            },
+        });
+    });
+    </script>
+    <style>
+        /* Force the link to expand to 100% height and width of the table cell grid */
+        .tabulator .tabulator-cell a.table-row-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: inherit;           /* Keeps text color looking like a clean standard table */
+            text-decoration: none;    /* Removes ugly default blue link underlines */
+            padding: 4px;             /* Matches padding gaps to make the entire box area clickable */
+        }
+
+        /* Optional hover highlight indicator for UX */
+        .tabulator-row:hover {
+            background-color: #f3f4f6 !important; 
+        }
+    </style>
+    <!-- tabulator end -->
+
+    
+    <!-- <div class="card card-outline card-success" style="min-height: 300px;">
         <div class="card-body" id="items_container">
             
         </div>
-    </div>
+    </div> -->
+
   </div>
 
   
@@ -176,15 +290,6 @@ Staging - N2WMS New | Warehouse Management System
 
 <script>
 $(document).ready(function() {
-    // - plant list - //
-    var plant_list = ['', 'ID1A', 'ID1C', 'ID1D', 'ID1E'];
-    $("#plant").autocomplete({
-        source: plant_list,
-        minLength: 0 // Allow search with zero characters
-    }).on("focus", function() {
-        $(this).autocomplete("search", ""); // Trigger search with an empty string
-    });
-
     $('#pallet').focus();
 });
 
@@ -218,44 +323,51 @@ $('#pallet').change(function(event){
 // check pallet code //
 function check_pallet_code(){
     var pallet = validate_input("pallet");
-    $.ajax({
-        url: '/master/check_pallet_code',
-        type: 'GET',
-        data: {
-            pallet: $('#pallet').val(),
-        },
-        dataType: 'json', 
-        success: function(response) {
-            console.log(response);
-            if(response.status == "ok"){
-                // - pallet code valid, get items list - //
-                get_item_pallet();
-                $('#invalid_pallet').hide();
-                $('#rack').focus();
-                $('pallet_valid').val('true');
-            }else{
-                // invalid pallet code //
-                $('pallet_valid').val('false');
-                $("#pallet").autocomplete("close");
-                $('#invalid_pallet').text("Pallet code not found!");
-                $('#invalid_pallet').show();
-                $('#items_container').html('');
+    // if input not empty //
+    if(pallet.length > 0){
+        $.ajax({
+            url: '/master/check_pallet_code',
+            type: 'GET',
+            data: {
+                pallet: $('#pallet').val(),
+            },
+            dataType: 'json', 
+            success: function(response) {
+                console.log(response);
+                if(response.status == "ok"){
+                    // - pallet code valid, get items list - //
+                    // get_item_pallet();
+
+                    // load items into tabulator //
+                    table.setData("/staging/get_item_pallet", { pallet: pallet });
+
+                    $('#invalid_pallet').hide();
+                    $('#rack').focus();
+                    $('pallet_valid').val('true');
+                }else{
+                    // invalid pallet code //
+                    $('pallet_valid').val('false');
+                    $("#pallet").autocomplete("close");
+                    $('#invalid_pallet').text("Pallet code not found!");
+                    $('#invalid_pallet').show();
+                    $('#items_container').html('');
+                }
+            },
+            error: function(xhr, status, error) {
+                // if server send invalid JSON reply //
+                console.error('Error:', error); 
+                console.error('Invalid server response:', xhr.responseText); 
+            },
+            beforeSend: function () {
+                // $("#saving").show().css("display", "inline-block"); // Show loading animation
+                $('#pallet_loading').show();
+            },
+            complete: function () {
+                // $("#saving").hide(); // Hide loading animation
+                $('#pallet_loading').hide();
             }
-        },
-        error: function(xhr, status, error) {
-            // if server send invalid JSON reply //
-            console.error('Error:', error); 
-            console.error('Invalid server response:', xhr.responseText); 
-        },
-        beforeSend: function () {
-            $("#saving").show().css("display", "inline-block"); // Show loading animation
-            $('#pallet_loading').show();
-        },
-        complete: function () {
-            $("#saving").hide(); // Hide loading animation
-            $('#pallet_loading').hide();
-        }
-    });
+        });
+    }
 }
 
 
@@ -306,6 +418,8 @@ function reset_form(){
     $('#pallet, #rack').val('');
     $('#items_container').html('');
     $('#pallet').focus();
+    // clear tabulator data //
+    table.clearData();
 }
 
 
@@ -541,13 +655,15 @@ function save_staging(){
             if(response.status == "ok"){
                 // - response ok - //
                 // alert("Saved!");
-                Swal.fire({
+                /*Swal.fire({
                     icon: "success",
                     title: "Success",
                     text: "Staging Data Saved!",
                     timer: 2000,
                     allowOutsideClick: false,
-                });
+                });*/
+                createToast('Success!', 'Staging berhasil disimpan', 'success');
+
                 // clear form input //
                 reset_form();
             }else if(response.status == "warning"){
@@ -556,32 +672,38 @@ function save_staging(){
                 console.log(response);
             }else if(response.status == "error"){
                 // - errors found - //
-                Swal.fire({
+                /*Swal.fire({
                     icon: "error",
                     title: "Error",
                     html: response.message,
                     allowOutsideClick: false,
                     // timer: 2000,
                     footer: "Please check your entry"
-                });                        
+                });*/
+
+                createToast('Error!', response.message, 'danger');
+
             }
         },
         error: function(xhr, status, error) {
             // if server send invalid JSON reply //
+            createToast('Error!', 'Server error occured! Please see error logs', 'danger');
             console.error('Error:', error); 
             console.error('Invalid server response:', xhr.responseText); 
         },
         beforeSend: function () {
             $("#saving").show().css("display", "inline-block"); // Show loading animation
             $('#btn_save').prop("disabled", true);
-            $('#btn_save').text("SAVING");
-            $('#spinnerOverlay').show();
+            miniLoading(true);
+            // $('#btn_save').text("SAVING");
+            // $('#spinnerOverlay').show();
         },
         complete: function () {
             $("#saving").hide(); // Hide loading animation
             $('#btn_save').prop("disabled", false);
-            $('#btn_save').text("SAVE");
-            $('#spinnerOverlay').hide();
+            miniLoading(false);
+            // $('#btn_save').text("SAVE");
+            // $('#spinnerOverlay').hide();
         }
     });
 /*

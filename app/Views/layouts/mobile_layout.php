@@ -26,7 +26,7 @@ body{
         <hr/>
         <li><a href="/mobile"><i class="material-icons">home</i>Home</a></li>
         <li><a href="/mobile/palletizing"><i class="material-icons">shopping_cart</i>Palletizing</a></li>
-        <li><a href="/mobile/staging"><i class="material-icons">grid_on</i>Staging</a></li>
+        <li><a href="/mobile/staging"><i class="material-icons">view_list</i>Staging</a></li>
         <li><a href="/mobile/palletizing"><i class="material-icons">grid_on</i>Moving</a></li>
         <li><a href="/mobile/palletizing"><i class="material-icons">grid_on</i>Splitting</a></li>
         <li><a href="/mobile/palletizing"><i class="material-icons">grid_on</i>Delivery</a></li>

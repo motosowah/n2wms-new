@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Excel Paste to Tabulator</title>
+    
+    <!-- Tabulator CSS -->
+    <link href="https://unpkg.com/tabulator-tables@5.5.2/dist/css/tabulator.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS untuk Tampilan -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        #alert-box {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h3 class="mb-3">Paste Data Excel ke Tabulator</h3>
+    <p class="text-muted">
+        Salin/Copy tabel dari Excel dan paste ke area di bawah ini. <br>
+        <strong>Header wajib (urutan & nama):</strong> <code>ID</code>, <code>Nama</code>, <code>Jabatan</code>, <code>Gaji</code>
+    </p>
+
+    <!-- Alert Notifikasi -->
+    <div id="alert-box" class="alert alert-danger" role="alert"></div>
+
+    <!-- Textarea untuk Paste -->
+    <div class="mb-4">
+        <label for="paste-area" class="form-label fw-bold">Area Paste Excel:</label>
+        <textarea id="paste-area" class="form-rows-3 form-control" rows="4" placeholder="Klik di sini lalu tekan Ctrl+V (atau Cmd+V)..."></textarea>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="m-0">Data Tabulator:</h5>
+        <button id="clear-btn" class="btn btn-sm btn-outline-secondary">Kosongkan Tabel</button>
+    </div>
+
+    <!-- Container Tabulator -->
+    <div id="example-table"></div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Tabulator JS -->
+<script src="https://unpkg.com/tabulator-tables@5.5.2/dist/js/tabulator.min.js"></script>
+
+<script>
+$(document).ready(function() {
+
+    // 1. Definisikan struktur kolom yang diharapkan di Tabulator
+    const expectedHeaders = ["ID", "Nama", "Jabatan", "Gaji"];
+
+    // 2. Inisialisasi Tabulator
+    const table = new Tabulator("#example-table", {
+        layout: "fitColumns",
+        placeholder: "Belum ada data. Silakan paste data dari Excel di atas.",
+        columns: [
+            {title: "ID", field: "ID", sorter: "number", width: 100},
+            {title: "Nama", field: "Nama", sorter: "string"},
+            {title: "Jabatan", field: "Jabatan", sorter: "string"},
+            {title: "Gaji", field: "Gaji", sorter: "number", formatter: "money", formatterParams: {symbol: "Rp "}},
+        ],
+    });
+
+    // 3. Event Listener Paste pada Textarea
+    $("#paste-area").on("paste", function(e) {
+        // Ambil data teks dari clipboard
+        let clipboardData = (e.originalEvent || e).clipboardData.getData('text');
+        
+        if (!clipboardData) return;
+
+        // Cegah teks mentah masuk ke textarea (opsional)
+        e.preventDefault();
+        $(this).val('');
+
+        // Sembunyikan alert sebelumnya
+        $("#alert-box").hide().text('');
+
+        // Parse baris dan kolom dari data Excel (Pisahkan berdasarkan newline dan Tab)
+        let rows = clipboardData.trim().split(/\r\n|\n|\r/);
+        
+        if (rows.length < 2) {
+            showAlert("Data yang dipaste terlalu sedikit atau tidak memiliki header.");
+            return;
+        }
+
+        // Baris pertama dianggap sebagai Header
+        let pastedHeaders = rows[0].split('\t').map(header => header.trim());
+
+        // 4. VERIFIKASI HEADER TABLE
+        let isValidHeader = verifyHeaders(pastedHeaders, expectedHeaders);
+
+        if (!isValidHeader) {
+            showAlert(`Format Header Excel Tidak Sesuai!<br> 
+                       Header dipaste: <code>[${pastedHeaders.join(", ")}]</code><br> 
+                       Header diharapkan: <code>[${expectedHeaders.join(", ")}]</code>`);
+            return;
+        }
+
+        // 5. Jika Header Valid, Konversi Baris Data ke Format Array of Objects
+        let tableData = [];
+
+        for (let i = 1; i < rows.length; i++) {
+            if (rows[i].trim() === "") continue; // Lewati baris kosong
+            
+            let cells = rows[i].split('\t');
+            let rowObj = {};
+
+            pastedHeaders.forEach((headerName, index) => {
+                rowObj[headerName] = cells[index] ? cells[index].trim() : "";
+            });
+
+            tableData.push(rowObj);
+        }
+
+        // 6. Set/Tambahkan Data ke Tabulator
+        table.setData(tableData);
+    });
+
+    // Fungsi Verifikasi Header
+    function verifyHeaders(pasted, expected) {
+        if (pasted.length !== expected.length) return false;
+
+        for (let i = 0; i < expected.length; i++) {
+            // Membandingkan dengan case-insensitive (abaikan huruf besar/kecil)
+            if (pasted[i].toLowerCase() !== expected[i].toLowerCase()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Fungsi Tampilkan Alert Error
+    function showAlert(msg) {
+        $("#alert-box").html(msg).fadeIn();
+    }
+
+    // Tombol Reset/Clear
+    $("#clear-btn").click(function() {
+        table.clearData();
+        $("#paste-area").val('');
+        $("#alert-box").hide();
+    });
+
+});
+</script>
+
+</body>
+</html>

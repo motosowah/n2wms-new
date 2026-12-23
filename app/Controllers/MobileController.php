@@ -60,6 +60,43 @@ class MobileController extends BaseController
     }
 
 
+    // - splitting page - //
+    public function splitting()
+    {
+        $data = [
+            'nav' => 'Splitting',
+            'username' => session()->get('username'),
+        ];
+
+        // authentication required //
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+        // display requested page //
+        return view('mobile/splitting_view', $data);
+
+    }
+
+
+    // - splitting into target page - //
+    public function split_target()
+    {
+        $data = [
+            'nav' => 'Split Target',
+            'username' => session()->get('username'),
+            'qty' => $this->request->getGet('qty'),
+        ];
+
+        // authentication required //
+        if (!session()->get('isLoggedIn')) {
+            return redirect()->to('/login');
+        }
+        // display requested page //
+        return view('mobile/split_target_view', $data);
+
+    }
+
+
     // - palletizing add item page - //
     public function add_item()
     {
@@ -315,10 +352,28 @@ class MobileController extends BaseController
 
     // - get list of temporary palletizing items - //
     public function get_temp_pltz(){
+        // auto create table if not exists //
+        $model = new \App\Models\WmsModel();
+        $sql = "
+        CREATE TABLE IF NOT EXISTS \"public\".\"_tmp_pltz_items\" (
+            \"id\" integer DEFAULT nextval('_tmp_pltz_items_id_seq') NOT NULL,
+            \"item_code\" character varying NOT NULL,
+            \"item_desc\" character varying NOT NULL,
+            \"lot_no\" character varying NOT NULL,
+            \"username\" character varying NOT NULL,
+            \"created_at\" timestamp DEFAULT now(),
+            \"qty_pcs\" numeric,
+            \"packing_size\" numeric,
+            \"total_qty\" numeric,
+            \"packaging\" character varying
+        )
+        WITH (oids = false);";
+        $model->db->query($sql);
+
+        // get current username //
         $username = session()->get('username');
         $response = Array();
         
-        $model = new \App\Models\WmsModel();
         $row = $model->db->table('_tmp_pltz_items')
              ->where('username', $username)
              ->orderBy('id')
@@ -352,7 +407,7 @@ class MobileController extends BaseController
             $html .= "
             <a href=\"/mobile/edit_temp_pltz?id=$id\">
             <div class=\"card-stacked\">
-            <div class=\"card-content\">
+            <div class=\"card-content\" style=\"box-shadow: 3px 3px silver; margin: 5px;\">
             <div class=\"row\"><div class=\"input-field col s12\">
             <input id=\"item_code_$id\" type=\"text\" class=\"\" value=\"$item_code\" readonly>
             <label for=\"item_code_$id\">Item Code</label>
@@ -395,6 +450,157 @@ class MobileController extends BaseController
         $response['status'] = "ok";
         $response['html'] = $html;
         $response['items_list'] = $items_list;
+
+        return $this->response->setJSON($response);
+        
+    }
+
+
+    // - get items inside pallet - //
+    public function get_pallet_items($pallet){
+        log_message('info', " >>> loading items inside pallet $pallet <<<");
+
+        
+
+        // get current username //
+        $username = session()->get('username');
+        $response = Array();
+
+        $model = new \App\Models\StockModel();
+        $row = $model->get_pallet_stock($pallet);
+
+        // print_r($row);
+        // items list array //
+        $items_list = Array();
+        // init html response //
+        $html = "";
+        
+        foreach ($row as $item) {
+            // create items list //
+            $data = Array();
+            $data['item_code'] = $item['item_code'];
+            $data['item_desc'] = $item['item_desc'];
+            $data['lot_no'] = $item['lot_no'];
+            $data['available_stock'] = round($item['available_stock'],3);
+
+            array_push($items_list, $data);
+
+            $item_code = $item['item_code'];
+            $item_desc = $item['item_desc'];
+            $lot_no = $item['lot_no'];
+            $qty = $item['available_stock'];
+
+            $html .= "
+            <div class=\"card-stacked\">
+            <div class=\"card-content\" style='padding: 6px; box-shadow: 3px 3px silver; margin: 5px;'>
+            
+            <div class=\"input-field col s12\">
+                <input id=\"item_code\" type=\"text\" class=\"\" value=\"$item_code\" readonly>
+                <label for=\"item_code\">Item Code</label>
+            </div>
+
+            <div class=\"input-field col s12\">
+                <input id=\"item_desc\" type=\"text\" class=\"\" value=\"$item_desc\" style=\"font-size: 1.5em;\" readonly>
+                <label for=\"item_desc\">Item Description</label>
+            </div>
+
+            <div class=\"input-field col s12\">
+                <input id=\"lot_no\" type=\"text\" class=\"\" style=\"font-size: 1.5em;\"  value=\"$lot_no\" readonly>
+                <label for=\"lot_no\">Lot Number</label>
+            </div>
+
+            <div class=\"input-field col s12\">
+            <input id=\"total_qty\" type=\"number\" class=\"\" value=\"$qty\" style=\"font-size: 2em;\" readonly>
+            <label for=\"total_qty\">Qty</label>
+            </div>
+            
+            </div>
+            </div>
+            ";
+        }
+        
+
+        // echo $html;
+
+        $response['status'] = "ok";
+        $response['html'] = $html;
+        $response['items_list'] = $items_list;
+
+        return $this->response->setJSON($response);
+        
+    }
+    
+    // - get items inside pallet for splitting - //
+    public function get_pallet_items_split($pallet){
+        log_message('info', " >>> loading items inside pallet $pallet <<<");
+
+        // get current username //
+        $username = session()->get('username');
+        $response = Array();
+
+        $model = new \App\Models\StockModel();
+        $row = $model->get_pallet_stock($pallet);
+
+        // print_r($row);
+        // items list array //
+        $items_list = Array();
+        // init html response //
+        $html = "";
+        
+        foreach ($row as $item) {
+            // create items list //
+            $data = Array();
+            $data['item_code'] = $item['item_code'];
+            $data['item_desc'] = $item['item_desc'];
+            $data['lot_no'] = $item['lot_no'];
+            $data['available_stock'] = round(floatval($item['available_stock']),3);
+
+            array_push($items_list, $data);
+
+            $item_code = $item['item_code'];
+            $item_desc = $item['item_desc'];
+            $lot_no = $item['lot_no'];
+            $qty = round($item['available_stock'],3);
+
+            $rack = $item['rack'];
+
+            $html .= "
+            <a href=\"/mobile/split_target?item_code=$item_code&lot_no=$lot_no&qty=$qty\">
+            <div class=\"card-stacked\">
+            <div class=\"card-content\" style='padding: 6px; box-shadow: 3px 3px silver; margin: 5px;'>
+            
+            <div class=\"input-field col s12\">
+                <input id=\"item_code\" type=\"text\" class=\"\" value=\"$item_code\" readonly>
+                <label for=\"item_code\">Item Code</label>
+            </div>
+
+            <div class=\"input-field col s12\">
+                <input id=\"item_desc\" type=\"text\" class=\"\" value=\"$item_desc\" style=\"font-size: 1.5em;\" readonly>
+                <label for=\"item_desc\">Item Description</label>
+            </div>
+
+            <div class=\"input-field col s12\">
+                <input id=\"lot_no\" type=\"text\" class=\"\" style=\"font-size: 1.5em;\"  value=\"$lot_no\" readonly>
+                <label for=\"lot_no\">Lot Number</label>
+            </div>
+
+            <div class=\"input-field col s12\">
+            <input id=\"total_qty\" type=\"number\" class=\"\" value=\"$qty\" style=\"font-size: 2em;\" readonly>
+            <label for=\"total_qty\">Qty</label>
+            </div>
+            
+            </div>
+            </div>
+            </a>";
+        }
+        
+
+        // echo $html;
+
+        $response['status'] = "ok";
+        $response['html'] = $html;
+        $response['items_list'] = $items_list;
+        $response['rack'] = $rack;
 
         return $this->response->setJSON($response);
         
@@ -493,14 +699,8 @@ class MobileController extends BaseController
         // get search text //
         $search = strtoupper($this->request->getGet('search'));
         // search from database
-        $model = new \App\Models\WmsModel();
-        $row = $model->db->table('_pallet_master_view')
-             ->like('pallet_code', $search)
-             ->orderBy('pallet_code', 'ASC')
-             ->limit(10)
-             ->get()
-             ->getResultArray();
-        
+        $model = new \App\Models\PalletModel();
+        $row = $model->search_pallet($search);
         // init results //
         $results = Array();
         foreach ($row as $data) {
@@ -541,7 +741,8 @@ class MobileController extends BaseController
         // search from database
         $model = new \App\Models\WmsModel();
         $row = $model->db->table('_item_master')
-             ->like('item_desc', $search)
+             ->like('item_code', $search)
+             ->orLike('item_desc', $search)
              ->orderBy('item_desc', 'ASC')
              ->limit(10)
              ->get()

@@ -14,6 +14,37 @@ class WmsModel extends Model
     {
         $this->db = \Config\Database::connect();
 
+        $sql = "
+CREATE OR REPLACE VIEW public._pallet_master_view
+AS SELECT pallet_code,
+    'ID1'::text || SUBSTRING(pallet_code FROM 1 FOR 1) AS plant
+   FROM cmitm002t;
+";
+        $this->db->query($sql);
+
+
+    }
+
+
+    // - search pallet code - //
+    public function search_pallet($pallet)
+    {
+        // echo $item_code;
+        $builder = $this->db->table('_pallet_master_view');
+        $builder->where('created_date >=', "$date_from");
+        $builder->where('created_date <=', "$date_to");
+        $builder->like('item_code', $item_code, 'both', null, true);
+        $builder->like('item_desc', $item_desc, 'both', null, true);
+        $builder->like('lot_no', $lot_no, 'both', null, true);
+        $builder->like('rack', $rack, 'both', null, true);
+        $builder->like('pallet', $pallet, 'both', null, true);
+        $builder->like('username', $username, 'both', null, true);
+        
+        return $builder->orderBy('id', 'DESC')
+                    ->limit(3000)
+                    ->get()
+                    ->getResultArray();
+        
     }
     
 
@@ -306,6 +337,118 @@ class WmsModel extends Model
         }
     }
 
+
+    // - save temporary palletizing item - //
+    function pltz_save_item($item_code, $item_desc, $lot_no, $qty_pcs, $packaging, $size, $qty, $username){
+        $builder = $this->db->table('_temp_palletizing');
+        $data = [
+            'item_code' => $item_code,
+            'item_desc' => $item_desc,
+            'lot_no' => $lot_no,
+            'qty_pcs' => $qty_pcs,
+            'packaging' => $packaging,
+            'packing_size' => $size,
+            'total_qty' => $qty,
+            'username' => $username,
+        ];
+        if ($builder->insert($data)) {
+            log_message('debug', print_r($builder, TRUE));
+            return TRUE;
+            // Get the last inserted ID if needed
+            // $insertId = $builder->insertID();
+            // return "Stock inserted via Query Builder! ID: " . $insertId;
+        }else{
+            log_message('debug', print_r($builder, TRUE));
+            return FALSE;
+        }
+    }
+
+
+    // - update temporary palletizing item - //
+    function pltz_update_item($id, $item_code, $item_desc, $lot_no, $qty_pcs, $packaging, $size, $qty, $username){
+        $builder = $this->db->table('_temp_palletizing');
+        $builder->where('id', $id);
+        $data = [
+            'item_code' => $item_code,
+            'item_desc' => $item_desc,
+            'lot_no' => $lot_no,
+            'qty_pcs' => $qty_pcs,
+            'packaging' => $packaging,
+            'packing_size' => $size,
+            'total_qty' => $qty,
+            // 'username' => $username,
+        ];
+        if ($builder->update($data)) {
+            log_message('debug', print_r($builder, TRUE));
+            return TRUE;
+            // Get the last inserted ID if needed
+            // $insertId = $builder->insertID();
+            // return "Stock inserted via Query Builder! ID: " . $insertId;
+        }else{
+            log_message('debug', print_r($builder, TRUE));
+            return FALSE;
+        }
+    }
+
+
+    // - delete temporary palletizing item - //
+    function pltz_delete_item($id, $username){
+        $builder = $this->db->table('_temp_palletizing');
+        $builder->where('id', $id);
+        $builder->where('username', $username);
+        if ($builder->delete()) {
+            log_message('debug', print_r($builder, TRUE));
+            return TRUE;
+        }else{
+            log_message('debug', print_r($builder, TRUE));
+            return FALSE;
+        }
+    }
+
+
+    // - clear temporary palletizing item for current user - //
+    function pltz_clear_item($username){
+        $builder = $this->db->table('_temp_palletizing');
+        $builder->where('username', $username);
+        if ($builder->delete()) {
+            log_message('debug', print_r($builder, TRUE));
+            return TRUE;
+        }else{
+            log_message('debug', print_r($builder, TRUE));
+            return FALSE;
+        }
+    }
+
+
+    // - get temporary palletizing items list - //
+    public function get_tmp_pltz()
+    {
+        $username = session()->get('username');
+        $builder = $this->db->table('_temp_palletizing');
+        $builder->where('username', $username);
+        
+        return $builder->orderBy('item_desc', 'ASC')
+                    ->limit(50)
+                    ->get()
+                    ->getResultArray();
+        
+    }
+
+
+    // - open temporary palletizing item for editing - //
+    public function open_tmp_pltz($id)
+    {
+        $username = session()->get('username');
+        $builder = $this->db->table('_temp_palletizing');
+        $builder->where('username', $username);
+        $builder->where('id', $id);
+        
+        return $builder->orderBy('item_desc', 'ASC')
+                    ->limit(1)
+                    ->get()
+                    ->getResultArray();
+        
+    }
 
 }
 
